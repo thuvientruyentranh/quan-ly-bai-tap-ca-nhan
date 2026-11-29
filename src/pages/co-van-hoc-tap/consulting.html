@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tư vấn & Hỗ trợ | Cố vấn Học tập</title>
+  <link rel="stylesheet" href="../../css/co-van.css" />
+</head>
+<body>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-mini-profile sidebar-account">
+        <img src="../../assets/avatar-default.png" alt="Ảnh đại diện cố vấn học tập" class="avatar-sm" />
+        <div class="user-meta">
+          <span class="user-name" id="header-advisor-name">Đặng Hoàn Khôi</span>
+          <small class="user-id" id="header-advisor-id">CVHT: 23004067</small>
+        </div>
+      </div>
+      <p class="role-badge">Cố Vấn Học Tập</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu cố vấn học tập">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Tổng quan</span></a></li>
+        <li class="nav-item"><a href="classes.html" class="nav-link"><span class="nav-icon">🏫</span><span class="nav-text">Lớp phụ trách</span></a></li>
+        <li class="nav-item"><a href="students.html" class="nav-link"><span class="nav-icon">🎓</span><span class="nav-text">Danh sách sinh viên</span></a></li>
+        <li class="nav-item"><a href="academic.html" class="nav-link"><span class="nav-icon">📈</span><span class="nav-text">Kết quả & GPA</span></a></li>
+        <li class="nav-item"><a href="assignments.html" class="nav-link"><span class="nav-icon">📝</span><span class="nav-text">Tiến độ bài tập</span></a></li>
+        <li class="nav-item active"><a href="consulting.html" class="nav-link" aria-current="page"><span class="nav-icon">💬</span><span class="nav-text">Tư vấn & Hỗ trợ</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="btn-logout" class="btn-logout">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btn-toggle-sidebar" aria-label="Thu gọn menu">☰</button>
+        <div class="search-box">
+          <input type="search" id="global-search" placeholder="Tìm MSSV, nội dung tư vấn, lịch hẹn..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="semester-selector" aria-label="Chọn học kỳ">
+          <option value="2026-1" selected>Học kỳ 1 - Năm học 2026-2027</option>
+          <option value="2025-2">Học kỳ 2 - Năm học 2025-2026</option>
+          <option value="2025-1">Học kỳ 1 - Năm học 2025-2026</option>
+        </select>
+
+        <div class="datetime-widget" aria-label="Ngày giờ hiện tại">
+          <div class="date-display" title="Ngày tháng năm hiện tại">
+            <span class="widget-icon" aria-hidden="true">📅</span>
+            <time id="header-date" datetime="2026-11-26">26/11/2026</time>
+          </div>
+          <span class="datetime-divider" aria-hidden="true">|</span>
+          <div class="time-display" title="Giờ phút giây hiện tại">
+            <span class="widget-icon" aria-hidden="true">🕒</span>
+            <time id="header-time" datetime="19:09:00">19:09:00</time>
+          </div>
+        </div>
+
+        <button type="button" id="btn-quick-notify" class="icon-btn" aria-label="Thông báo">
+          🔔 <span class="badge-count" id="unread-notify-count">3</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="section-advisor-consulting" class="dashboard-section active">
+        <div class="section-header">
+          <h1>Tư vấn & Hỗ trợ sinh viên</h1>
+          <div class="filter-group">
+            <a href="students.html" class="btn-secondary">Danh sách sinh viên</a>
+            <a href="academic.html" class="btn-primary">Xem kết quả & GPA</a>
+          </div>
+        </div>
+
+        <div class="two-cols-grid">
+          <article class="card" id="create-consulting-card">
+            <div class="card-header">
+              <h2>Tạo phiên tư vấn / Ghi nhận hỗ trợ</h2>
+            </div>
+            <div class="card-body">
+              <form id="form-consulting-session" class="form-grid">
+                <div class="form-group">
+                  <label for="consult-mssv">MSSV sinh viên *</label>
+                  <input type="text" id="consult-mssv" required placeholder="VD: 23004088" />
+                </div>
+
+                <div class="form-group">
+                  <label for="consult-topic">Chủ đề hỗ trợ *</label>
+                  <select id="consult-topic" required>
+                    <option value="gpa">Cải thiện GPA & Đăng ký học phần</option>
+                    <option value="progress">Tiến độ bài tập & Chuyên cần</option>
+                    <option value="plan">Kế hoạch học tập cá nhân</option>
+                    <option value="other">Khác</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="consult-datetime">Thời gian tư vấn *</label>
+                  <input type="datetime-local" id="consult-datetime" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="consult-channel">Hình thức</label>
+                  <select id="consult-channel">
+                    <option value="offline" selected>Trực tiếp tại văn phòng</option>
+                    <option value="online">Trực tuyến (Google Meet / Zoom)</option>
+                  </select>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="consult-note">Nội dung trao đổi & Khuyến nghị</label>
+                  <textarea id="consult-note" rows="3" placeholder="Ghi chú hướng giải quyết hoặc lịch hẹn kế tiếp..."></textarea>
+                </div>
+
+                <div class="form-actions full-width">
+                  <button type="submit" class="btn-primary">Lưu phiên tư vấn</button>
+                  <button type="reset" class="btn-secondary">Làm mới</button>
+                </div>
+              </form>
+            </div>
+          </article>
+
+          <article class="card" id="consulting-history-card">
+            <div class="card-header">
+              <h2>Lịch hẹn & Biên bản tư vấn</h2>
+            </div>
+            <div class="card-body">
+              <ul class="timeline-list" id="consulting-history-list">
+                <li class="timeline-item type-class">
+                  <time datetime="2026-11-26T15:00">15:00 | Hôm nay</time>
+                  <div class="timeline-content">
+                    <strong>Lê Gia Huy (23004088) • CNTT-K23</strong>
+                    <p>Nội dung: Xây dựng lộ trình cải thiện GPA và hoàn thành các bài tập trễ hạn.</p>
+                  </div>
+                </li>
+                <li class="timeline-item type-deadline">
+                  <time datetime="2026-11-28T09:30">09:30 | 28/11/2026</time>
+                  <div class="timeline-content">
+                    <strong>Phạm Bảo Ngọc (23004115) • KTPM-K24</strong>
+                    <p>Nội dung: Tư vấn chọn môn tự chọn học kỳ tiếp theo.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../js/co-van-hoc-tap/consulting.js" type="module"></script>
+</body>
+</html>

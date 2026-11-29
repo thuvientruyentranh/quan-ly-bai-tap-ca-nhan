@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhật ký hoạt động | Cổng Quản trị</title>
+  <link rel="stylesheet" href="../../css/admin.css" />
+</head>
+<body>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-mini-profile sidebar-account">
+        <img src="../../assets/avatar-default.png" alt="Ảnh đại diện quản trị viên" class="avatar-sm" />
+        <div class="user-meta">
+          <span class="user-name" id="header-admin-name">Đặng Hoàn Khôi</span>
+          <small class="user-id" id="header-admin-id">ID: ADMIN-23004067</small>
+        </div>
+      </div>
+      <p class="role-badge">Quản Trị Hệ Thống</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu quản trị viên">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Tổng quan</span></a></li>
+        <li class="nav-item"><a href="users.html" class="nav-link"><span class="nav-icon">👥</span><span class="nav-text">Quản lý người dùng</span></a></li>
+        <li class="nav-item"><a href="roles.html" class="nav-link"><span class="nav-icon">🛡️</span><span class="nav-text">Quản lý phân quyền</span></a></li>
+        <li class="nav-item"><a href="subjects.html" class="nav-link"><span class="nav-icon">📚</span><span class="nav-text">Quản lý môn học</span></a></li>
+        <li class="nav-item"><a href="data-management.html" class="nav-link"><span class="nav-icon">🗄️</span><span class="nav-text">Quản lý dữ liệu</span></a></li>
+        <li class="nav-item active"><a href="activity-logs.html" class="nav-link" aria-current="page"><span class="nav-icon">📜</span><span class="nav-text">Nhật ký hoạt động</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="btn-logout" class="btn-logout">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <script type="module" src="/src/js/logout.js"></script>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btn-toggle-sidebar" aria-label="Thu gọn menu">☰</button>
+        <div class="search-box">
+          <input type="search" id="global-search" placeholder="Tìm kiếm đăng nhập, thao tác, tài khoản..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="semester-selector" aria-label="Chọn học kỳ">
+          <option value="2026-1" selected>Học kỳ 1 - Năm học 2026-2027</option>
+          <option value="2025-2">Học kỳ 2 - Năm học 2025-2026</option>
+          <option value="2025-1">Học kỳ 1 - Năm học 2025-2026</option>
+        </select>
+
+        <div class="datetime-widget" aria-label="Ngày giờ hiện tại">
+          <div class="date-display" title="Ngày tháng năm hiện tại">
+            <span class="widget-icon" aria-hidden="true">📅</span>
+            <time id="header-date" datetime="2026-11-26">26/11/2026</time>
+          </div>
+          <span class="datetime-divider" aria-hidden="true">|</span>
+          <div class="time-display" title="Giờ phút giây hiện tại">
+            <span class="widget-icon" aria-hidden="true">🕒</span>
+            <time id="header-time" datetime="14:45:00">14:45:00</time>
+          </div>
+        </div>
+
+        <button type="button" id="btn-quick-notify" class="icon-btn" aria-label="Thông báo">
+          🔔 <span class="badge-count" id="unread-notify-count">3</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="section-activity-logs" class="dashboard-section active">
+        <div class="section-header">
+          <h1>Nhật ký hoạt động người dùng</h1>
+          <div class="filter-group">
+            <a href="users.html" class="btn-secondary">Quản lý người dùng</a>
+            <button type="button" id="btn-export-logs" class="btn-primary">Xuất nhật ký (.CSV)</button>
+          </div>
+        </div>
+
+        <article class="card" id="activity-logs-card">
+          <div class="card-header">
+            <h2>Lịch sử đăng nhập & Thao tác hệ thống</h2>
+            <div class="filter-group">
+              <select id="filter-log-role" aria-label="Lọc theo vai trò">
+                <option value="all" selected>Tất cả vai trò</option>
+                <option value="admin">Admin</option>
+                <option value="lecturer">Giảng viên</option>
+                <option value="student">Sinh viên</option>
+              </select>
+              <select id="filter-log-type" aria-label="Lọc theo nhóm hoạt động">
+                <option value="all" selected>Đăng nhập & Thao tác</option>
+                <option value="auth">Đăng nhập / Đăng xuất</option>
+                <option value="operation">Thao tác dữ liệu & học tập</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body">
+            <table class="data-table" id="activity-logs-table">
+              <thead>
+                <tr>
+                  <th>Thời gian</th>
+                  <th>Người dùng</th>
+                  <th>Vai trò</th>
+                  <th>Loại sự kiện</th>
+                  <th>Nội dung thao tác</th>
+                  <th>Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>26/11/2026 14:38:12</td>
+                  <td>Đặng Hoàn Khôi (23004067)</td>
+                  <td><span class="badge-tag tag-important">Admin</span></td>
+                  <td>Thao tác</td>
+                  <td>Cập nhật danh sách môn học HK1 2026-2027</td>
+                  <td><span class="status status-present">Thành công</span></td>
+                </tr>
+                <tr>
+                  <td>26/11/2026 13:25:04</td>
+                  <td>ThS. Trần Minh Tuấn (GV014)</td>
+                  <td><span class="badge-tag tag-assignment">Giảng viên</span></td>
+                  <td>Thao tác</td>
+                  <td>Đăng tải tài liệu Slide_Chuong04_JavaScript_Async.pdf</td>
+                  <td><span class="status status-present">Thành công</span></td>
+                </tr>
+                <tr>
+                  <td>26/11/2026 09:10:41</td>
+                  <td>Nguyễn Minh Anh (23004102)</td>
+                  <td><span class="badge-tag tag-system">Sinh viên</span></td>
+                  <td>Đăng nhập</td>
+                  <td>Đăng nhập thất bại (sai mật khẩu lần 3) • IP 10.10.24.19</td>
+                  <td><span class="status status-overdue">Cảnh báo</span></td>
+                </tr>
+                <tr>
+                  <td>26/11/2026 08:50:15</td>
+                  <td>Đặng Hoàn Khôi (23004067)</td>
+                  <td><span class="badge-tag tag-important">Admin</span></td>
+                  <td>Đăng nhập</td>
+                  <td>Đăng nhập hệ thống thành công • IP 192.168.1.105</td>
+                  <td><span class="status status-present">Thành công</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../js/admin/activity-logs.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xếp loại học lực | Cổng Sinh viên</title>
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="../../css/sinh-vien.css" />
+</head>
+<body>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-mini-profile sidebar-account">
+        <img src="../../assets/images/đaiien.jpg" alt="Ảnh đại diện sinh viên" class="avatar-sm" />
+        <div class="user-meta">
+          <span class="user-name" id="header-student-name">Đang tải...</span>
+          <small class="user-id" id="header-student-id">MSSV: ---</small>
+        </div>
+      </div>
+      <p class="role-badge">Cổng Sinh Viên</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu sinh viên">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Tổng quan</span></a></li>
+        <li class="nav-item"><a href="subjects.html" class="nav-link"><span class="nav-icon">📚</span><span class="nav-text">Môn học</span></a></li>
+        <li class="nav-item"><a href="attendance.html" class="nav-link"><span class="nav-icon">📋</span><span class="nav-text">Điểm danh</span></a></li>
+        <li class="nav-item"><a href="assignments.html" class="nav-link"><span class="nav-icon">📝</span><span class="nav-text">Bài tập</span></a></li>
+        <li class="nav-item"><a href="exams.html" class="nav-link"><span class="nav-icon">⏱️</span><span class="nav-text">Kiểm tra trực tuyến</span></a></li>
+        <li class="nav-item"><a href="materials.html" class="nav-link"><span class="nav-icon">📁</span><span class="nav-text">Tài liệu học tập</span></a></li>
+        <li class="nav-item active"><a href="academic-results.html" class="nav-link" aria-current="page"><span class="nav-icon">🎓</span><span class="nav-text">Kết quả học tập</span></a></li>
+        <li class="nav-item"><a href="profile.html" class="nav-link"><span class="nav-icon">👤</span><span class="nav-text">Hồ sơ cá nhân</span></a></li>
+        <li class="nav-item"><a href="settings.html" class="nav-link"><span class="nav-icon">⚙️</span><span class="nav-text">Cài đặt hệ thống</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="btn-logout" class="btn-logout">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btn-toggle-sidebar" aria-label="Thu gọn menu">☰</button>
+        <div class="search-box">
+          <input type="search" id="global-search" placeholder="Tìm kiếm xếp loại, học bổng, điều kiện..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="semester-selector" aria-label="Chọn học kỳ">
+          <option value="2026-1" selected>Học kỳ 1 - Năm học 2026-2027</option>
+          <option value="2025-2">Học kỳ 2 - Năm học 2025-2026</option>
+          <option value="2025-1">Học kỳ 1 - Năm học 2025-2026</option>
+        </select>
+
+        <div class="datetime-widget" aria-label="Ngày giờ hiện tại">
+          <div class="date-display" title="Ngày tháng năm hiện tại">
+            <span class="widget-icon" aria-hidden="true">📅</span>
+            <time id="header-date" datetime="2026-11-26">26/11/2026</time>
+          </div>
+          <span class="datetime-divider" aria-hidden="true">|</span>
+          <div class="time-display" title="Giờ phút giây hiện tại">
+            <span class="widget-icon" aria-hidden="true">🕒</span>
+            <time id="header-time" datetime="14:23:00">14:23:00</time>
+          </div>
+        </div>
+
+        <button type="button" id="btn-quick-notify" class="icon-btn" aria-label="Thông báo">
+          🔔 <span class="badge-count" id="unread-notify-count">3</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="section-academic-ranking" class="dashboard-section active">
+        <div class="section-header">
+          <h1>Xếp loại học lực</h1>
+          <div class="filter-group">
+            <a href="academic-results.html" class="btn-secondary">Bảng điểm</a>
+            <a href="academic-progress.html" class="btn-primary">Biểu đồ tiến độ</a>
+          </div>
+        </div>
+
+        <div class="academic-standing-banner" id="academic-standing">
+          <div class="standing-item">
+            <span>Xếp loại hiện tại</span>
+            <strong class="rank-badge">Giỏi</strong>
+          </div>
+          <div class="standing-item">
+            <span>GPA Tích lũy</span>
+            <strong>3.45 / 4.0</strong>
+          </div>
+          <div class="standing-item">
+            <span>Mục tiêu Xuất sắc</span>
+            <strong>3.60 / 4.0</strong>
+          </div>
+          <div class="standing-item">
+            <span>Môn nợ / Chưa đạt</span>
+            <strong>0 môn</strong>
+          </div>
+        </div>
+
+        <article class="card" id="ranking-criteria-card">
+          <div class="card-header">
+            <h2>Thang xếp loại học lực theo GPA (Hệ 4)</h2>
+          </div>
+          <div class="card-body">
+            <table class="data-table" id="ranking-criteria-table">
+              <thead>
+                <tr>
+                  <th>Xếp loại</th>
+                  <th>Mức GPA (Hệ 4)</th>
+                  <th>Điều kiện bổ sung</th>
+                  <th>Trạng thái của bạn</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Xuất sắc</strong></td>
+                  <td>3.60 - 4.00</td>
+                  <td>Không có môn điểm F, rèn luyện Tốt trở lên</td>
+                  <td><span class="status status-upcoming">Còn cách 0.15 GPA</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Giỏi</strong></td>
+                  <td>3.20 - 3.59</td>
+                  <td>Không có môn điểm F</td>
+                  <td><span class="status status-present">Đang đạt (3.45)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Khá</strong></td>
+                  <td>2.50 - 3.19</td>
+                  <td>Tích lũy đúng tiến độ học kỳ</td>
+                  <td><span class="status status-graded">Đã vượt mức</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Trung bình</strong></td>
+                  <td>2.00 - 2.49</td>
+                  <td>Đạt điều kiện tối thiểu tích lũy</td>
+                  <td><span class="status status-graded">Đã vượt mức</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/src/js/logout.js"></script>
+  <script type="module" src="/src/js/student-page.js"></script>
+  <script src="js/academic-ranking.js" type="module"></script>
+</body>
+</html>

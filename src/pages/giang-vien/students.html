@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh sách Sinh viên Lớp học phần | Cổng Giảng viên</title>
+  <link rel="stylesheet" href="../../css/giang-vien.css" />
+</head>
+<body>
+
+  <!-- ================= THANH ĐIỀU HƯỚNG BÊN TRÁI (SIDEBAR) ================= -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-mini-profile sidebar-account">
+        <img src="assets/avatar-lecturer.png" alt="Ảnh đại diện giảng viên" class="avatar-sm" />
+        <div class="user-meta">
+          <span class="user-name" id="header-lecturer-name">ThS. Trần Minh Tuấn</span>
+          <small class="user-id" id="header-lecturer-id">Mã GV: GV0142</small>
+        </div>
+      </div>
+      <p class="role-badge">Cổng Giảng Viên</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu giảng viên">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text">Tổng quan</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="subjects.html" class="nav-link">
+            <span class="nav-icon">📚</span>
+            <span class="nav-text">Môn học</span>
+          </a>
+        </li>
+
+        <li class="nav-item active">
+          <a href="students.html" class="nav-link" aria-current="page">
+            <span class="nav-icon">👨‍🎓</span>
+            <span class="nav-text">Sinh viên</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="assignments.html" class="nav-link">
+            <span class="nav-icon">📝</span>
+            <span class="nav-text">Bài tập</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="exams.html" class="nav-link">
+            <span class="nav-icon">⏱️</span>
+            <span class="nav-text">Bài thi</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="grading.html" class="nav-link">
+            <span class="nav-icon">✅</span>
+            <span class="nav-text">Chấm điểm</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="btn-logout" class="btn-logout">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <!-- ================= KHUNG NỘI DUNG CHÍNH ================= -->
+  <div class="main-wrapper">
+
+    <!-- HEADER TRÊN CÙNG -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btn-toggle-sidebar" aria-label="Thu gọn menu">☰</button>
+        <div class="search-box">
+          <input type="search" id="global-search" placeholder="Tìm tên hoặc MSSV sinh viên..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="semester-selector" aria-label="Chọn học kỳ">
+          <option value="2026-1" selected>Học kỳ 1 - Năm học 2026-2027</option>
+          <option value="2025-2">Học kỳ 2 - Năm học 2025-2026</option>
+          <option value="2025-1">Học kỳ 1 - Năm học 2025-2026</option>
+        </select>
+
+        <div class="datetime-widget" aria-label="Ngày giờ hiện tại">
+          <div class="date-display" title="Ngày tháng năm hiện tại">
+            <span class="widget-icon" aria-hidden="true">📅</span>
+            <time id="header-date" datetime="2026-11-26">26/11/2026</time>
+          </div>
+          <span class="datetime-divider" aria-hidden="true">|</span>
+          <div class="time-display" title="Giờ phút giây hiện tại">
+            <span class="widget-icon" aria-hidden="true">🕒</span>
+            <time id="header-time" datetime="14:04:00">14:04:00</time>
+          </div>
+        </div>
+
+        <button type="button" id="btn-quick-notify" class="icon-btn" aria-label="Thông báo">
+          🔔 <span class="badge-count" id="unread-notify-count">4</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- NỘI DUNG SINH VIÊN -->
+    <main class="main-content">
+      <section id="section-students" class="dashboard-section active">
+        <div class="section-header">
+          <h1>Danh sách sinh viên lớp học phần</h1>
+          <div class="filter-group">
+            <button type="button" id="btn-export-students" class="btn-secondary">Xuất danh sách (CSV)</button>
+            <a href="grading.html" class="btn-primary">Đi tới Chấm điểm</a>
+          </div>
+        </div>
+
+        <!-- THỐNG KÊ NHANH LỚP HỌC PHẦN -->
+        <div class="stats-grid" id="students-quick-stats">
+          <article class="stat-card">
+            <h3>Sĩ số lớp học phần</h3>
+            <p class="stat-value" id="stat-class-size">42</p>
+            <span class="stat-note">Lớp HP: IT301.01 - Lập trình Web</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Chuyên cần trung bình</h3>
+            <p class="stat-value" id="stat-class-attendance">94.5%</p>
+            <span class="stat-note">39/42 SV đủ điều kiện dự thi</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Tỷ lệ nộp bài tập</h3>
+            <p class="stat-value" id="stat-submission-rate">88%</p>
+            <span class="stat-note">37/42 SV đã nộp Lab 04</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Cảnh báo chuyên cần / học tập</h3>
+            <p class="stat-value" id="stat-at-risk-students">3</p>
+            <span class="stat-note">Vắng &gt; 2 buổi hoặc thiếu bài</span>
+          </article>
+        </div>
+
+        <!-- BỘ LỌC & DANH SÁCH SINH VIÊN -->
+        <article class="card" id="students-list-card">
+          <div class="card-header">
+            <h2>Danh sách sinh viên thuộc lớp học phần</h2>
+            <div class="filter-group">
+              <select id="filter-student-class" aria-label="Chọn lớp học phần">
+                <option value="IT301.01" selected>IT301.01 - Phát triển Ứng dụng Web</option>
+                <option value="IT301.02">IT301.02 - Phát triển Ứng dụng Web</option>
+                <option value="IT305.01">IT305.01 - Mạng Máy Tính</option>
+                <option value="IT305.02">IT305.02 - Mạng Máy Tính</option>
+              </select>
+
+              <select id="filter-student-status" aria-label="Lọc theo tình trạng">
+                <option value="all">Tất cả sinh viên</option>
+                <option value="normal">Bình thường</option>
+                <option value="warning">Cần lưu ý chuyên cần</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <table class="data-table" id="students-table">
+              <thead>
+                <tr>
+                  <th>MSSV</th>
+                  <th>Họ và tên</th>
+                  <th>Lớp sinh hoạt</th>
+                  <th>Email</th>
+                  <th>Chuyên cần</th>
+                  <th>Bài tập đã nộp</th>
+                  <th>Tình trạng</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>23004067</td>
+                  <td>Đặng Hoàn Khôi</td>
+                  <td>CNTT-K23</td>
+                  <td>23004067@student.edu.vn</td>
+                  <td>11/12 buổi (92%)</td>
+                  <td>3 / 4 bài</td>
+                  <td><span class="status status-present">Bình thường</span></td>
+                  <td>
+                    <button type="button" class="btn-sm btn-view-student" data-mssv="23004067">Chi tiết</button>
+                    <a href="grading.html?student=23004067" class="btn-sm">Bài nộp</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>23004112</td>
+                  <td>Nguyễn Thị Mai</td>
+                  <td>CNTT-K23</td>
+                  <td>23004112@student.edu.vn</td>
+                  <td>12/12 buổi (100%)</td>
+                  <td>4 / 4 bài</td>
+                  <td><span class="status status-present">Bình thường</span></td>
+                  <td>
+                    <button type="button" class="btn-sm btn-view-student" data-mssv="23004112">Chi tiết</button>
+                    <a href="grading.html?student=23004112" class="btn-sm">Bài nộp</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>23004089</td>
+                  <td>Lê Văn Hùng</td>
+                  <td>CNTT-K23</td>
+                  <td>23004089@student.edu.vn</td>
+                  <td>9/12 buổi (75%)</td>
+                  <td>2 / 4 bài</td>
+                  <td><span class="status status-pending">Cần lưu ý</span></td>
+                  <td>
+                    <button type="button" class="btn-sm btn-view-student" data-mssv="23004089">Chi tiết</button>
+                    <a href="grading.html?student=23004089" class="btn-sm">Bài nộp</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- CHI TIẾT SINH VIÊN ĐƯỢC CHỌN -->
+        <article class="card" id="student-detail-card">
+          <div class="card-header">
+            <h2>Thông tin chi tiết sinh viên: <span id="detail-student-name">Đặng Hoàn Khôi (23004067)</span></h2>
+          </div>
+          <div class="card-body">
+            <div class="course-meta-info">
+              <p><strong>Lớp sinh hoạt:</strong> CNTT-K23 • <strong>Ngành:</strong> Công nghệ Thông tin</p>
+              <p><strong>Lớp học phần:</strong> IT301.01 - Phát triển Ứng dụng Web</p>
+              <p><strong>Điểm thành phần tạm tính:</strong> Chuyên cần: 9.5 | Bài tập: 8.8 | Kiểm tra: 8.5</p>
+            </div>
+            <div class="course-actions">
+              <a href="grading.html?student=23004067" class="btn-primary">Xem & Chấm bài của sinh viên</a>
+              <a href="subjects.html?course=IT301" class="btn-secondary">Quay lại môn học</a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/src/js/logout.js"></script>
+  <script src="js/lecturer-students.js" type="module"></script>
+</body>
+</html>

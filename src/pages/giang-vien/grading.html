@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chấm điểm & Nhận xét | Cổng Giảng viên</title>
+  <link rel="stylesheet" href="../../css/giang-vien.css" />
+</head>
+<body>
+
+  <!-- ================= THANH ĐIỀU HƯỚNG BÊN TRÁI (SIDEBAR) ================= -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-mini-profile sidebar-account">
+        <img src="assets/avatar-lecturer.png" alt="Ảnh đại diện giảng viên" class="avatar-sm" />
+        <div class="user-meta">
+          <span class="user-name" id="header-lecturer-name">ThS. Trần Minh Tuấn</span>
+          <small class="user-id" id="header-lecturer-id">Mã GV: GV0142</small>
+        </div>
+      </div>
+      <p class="role-badge">Cổng Giảng Viên</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu giảng viên">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text">Tổng quan</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="subjects.html" class="nav-link">
+            <span class="nav-icon">📚</span>
+            <span class="nav-text">Môn học</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="students.html" class="nav-link">
+            <span class="nav-icon">👨‍🎓</span>
+            <span class="nav-text">Sinh viên</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="assignments.html" class="nav-link">
+            <span class="nav-icon">📝</span>
+            <span class="nav-text">Bài tập</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="exams.html" class="nav-link">
+            <span class="nav-icon">⏱️</span>
+            <span class="nav-text">Bài thi</span>
+          </a>
+        </li>
+
+        <li class="nav-item active">
+          <a href="grading.html" class="nav-link" aria-current="page">
+            <span class="nav-icon">✅</span>
+            <span class="nav-text">Chấm điểm</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="btn-logout" class="btn-logout">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <script type="module" src="/src/js/logout.js"></script>
+
+  <!-- ================= KHUNG NỘI DUNG CHÍNH ================= -->
+  <div class="main-wrapper">
+
+    <!-- HEADER TRÊN CÙNG -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btn-toggle-sidebar" aria-label="Thu gọn menu">☰</button>
+        <div class="search-box">
+          <input type="search" id="global-search" placeholder="Tìm MSSV, tên sinh viên, tên bài nộp..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="semester-selector" aria-label="Chọn học kỳ">
+          <option value="2026-1" selected>Học kỳ 1 - Năm học 2026-2027</option>
+          <option value="2025-2">Học kỳ 2 - Năm học 2025-2026</option>
+          <option value="2025-1">Học kỳ 1 - Năm học 2025-2026</option>
+        </select>
+
+        <div class="datetime-widget" aria-label="Ngày giờ hiện tại">
+          <div class="date-display" title="Ngày tháng năm hiện tại">
+            <span class="widget-icon" aria-hidden="true">📅</span>
+            <time id="header-date" datetime="2026-11-26">26/11/2026</time>
+          </div>
+          <span class="datetime-divider" aria-hidden="true">|</span>
+          <div class="time-display" title="Giờ phút giây hiện tại">
+            <span class="widget-icon" aria-hidden="true">🕒</span>
+            <time id="header-time" datetime="14:05:00">14:05:00</time>
+          </div>
+        </div>
+
+        <button type="button" id="btn-quick-notify" class="icon-btn" aria-label="Thông báo">
+          🔔 <span class="badge-count" id="unread-notify-count">4</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- NỘI DUNG CHẤM ĐIỂM -->
+    <main class="main-content">
+      <section id="section-grading" class="dashboard-section active">
+        <div class="section-header">
+          <h1>Chấm điểm & Nhận xét bài nộp</h1>
+          <div class="filter-group">
+            <button type="button" id="btn-export-grades" class="btn-secondary">Xuất bảng điểm (Excel/CSV)</button>
+            <button type="button" id="btn-publish-all-grades" class="btn-primary">Công bố điểm đã chấm</button>
+          </div>
+        </div>
+
+        <!-- THỐNG KÊ NHANH CHẤM ĐIỂM -->
+        <div class="stats-grid" id="grading-quick-stats">
+          <article class="stat-card">
+            <h3>Tổng bài đã nộp</h3>
+            <p class="stat-value" id="stat-total-submissions">102</p>
+            <span class="stat-note">Tính trên tất cả bài tập & bài thi</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Bài chờ chấm điểm</h3>
+            <p class="stat-value" id="stat-waiting-grade">19</p>
+            <span class="stat-note">12 bài tập • 7 bài thi tự luận</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Đã chấm hoàn tất</h3>
+            <p class="stat-value" id="stat-completed-grade">83</p>
+            <span class="stat-note">Tỷ lệ hoàn thành: 81.4%</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Điểm trung bình đã chấm</h3>
+            <p class="stat-value" id="stat-average-grade">8.35 / 10</p>
+            <span class="stat-note">Thang điểm 10</span>
+          </article>
+        </div>
+
+        <!-- BỐ CỤC 2 CỘT: DANH SÁCH BÀI NỘP & KHUNG CHẤM ĐIỂM CHI TIẾT -->
+        <div class="overview-two-cols">
+          <!-- CỘT TRÁI: DANH SÁCH BÀI NỘP CỦA SINH VIÊN -->
+          <article class="card" id="submissions-queue-card">
+            <div class="card-header">
+              <h2>Danh sách bài nộp</h2>
+              <div class="filter-group">
+                <select id="filter-grade-item" aria-label="Lọc theo bài tập / bài thi">
+                  <option value="all">Tất cả bài tập & bài thi</option>
+                  <option value="ASG01">IT301 - Lab 04: Dashboard HTML</option>
+                  <option value="ASG02">IT204 - Lab 03: ERD & SQL</option>
+                  <option value="EX01">IT305 - Kiểm tra Giữa kỳ</option>
+                </select>
+
+                <select id="filter-grade-status" aria-label="Lọc theo trạng thái chấm">
+                  <option value="all">Tất cả trạng thái</option>
+                  <option value="ungraded" selected>Chưa chấm</option>
+                  <option value="graded">Đã chấm</option>
+                  <option value="late">Nộp trễ hạn</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <table class="data-table" id="submissions-table">
+                <thead>
+                  <tr>
+                    <th>Sinh viên</th>
+                    <th>Bài nộp</th>
+                    <th>Thời gian nộp</th>
+                    <th>Điểm</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-submission-id="SUB101">
+                    <td>
+                      <strong>Đặng Hoàn Khôi</strong><br />
+                      <small>MSSV: 23004067 • IT301.01</small>
+                    </td>
+                    <td>Lab 04: Dashboard HTML</td>
+                    <td>26/11/2026 10:15</td>
+                    <td>--</td>
+                    <td><span class="status status-pending">Chờ chấm</span></td>
+                    <td>
+                      <button type="button" class="btn-sm btn-select-submission" data-id="SUB101">Mở chấm</button>
+                    </td>
+                  </tr>
+
+                  <tr data-submission-id="SUB102">
+                    <td>
+                      <strong>Nguyễn Thị Mai</strong><br />
+                      <small>MSSV: 23004112 • IT301.01</small>
+                    </td>
+                    <td>Lab 04: Dashboard HTML</td>
+                    <td>26/11/2026 09:40</td>
+                    <td>--</td>
+                    <td><span class="status status-pending">Chờ chấm</span></td>
+                    <td>
+                      <button type="button" class="btn-sm btn-select-submission" data-id="SUB102">Mở chấm</button>
+                    </td>
+                  </tr>
+
+                  <tr data-submission-id="SUB103">
+                    <td>
+                      <strong>Lê Văn Hùng</strong><br />
+                      <small>MSSV: 23004089 • IT301.01</small>
+                    </td>
+                    <td>Lab 04: Dashboard HTML</td>
+                    <td>28/11/2026 01:12</td>
+                    <td>--</td>
+                    <td><span class="status status-overdue">Nộp trễ</span></td>
+                    <td>
+                      <button type="button" class="btn-sm btn-select-submission" data-id="SUB103">Mở chấm</button>
+                    </td>
+                  </tr>
+
+                  <tr data-submission-id="SUB098">
+                    <td>
+                      <strong>Phạm Minh Đức</strong><br />
+                      <small>MSSV: 23004055 • IT204.03</small>
+                    </td>
+                    <td>Lab 03: ERD & SQL</td>
+                    <td>14/11/2026 19:20</td>
+                    <td><strong>9.0 / 10</strong></td>
+                    <td><span class="status status-graded">Đã chấm</span></td>
+                    <td>
+                      <button type="button" class="btn-sm btn-select-submission" data-id="SUB098">Sửa điểm</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- CỘT PHẢI: XEM BÀI NỘP, CHẤM ĐIỂM & NHẬN XÉT -->
+          <article class="card" id="grading-workspace-card">
+            <div class="card-header">
+              <h2>Chấm điểm chi tiết: <span id="grading-student-title">Đặng Hoàn Khôi (23004067)</span></h2>
+              <span class="badge-tag tag-assignment" id="grading-item-badge">IT301 • Lab 04</span>
+            </div>
+
+            <div class="card-body">
+              <!-- Thông tin & tệp bài nộp của sinh viên -->
+              <div class="assignment-detail-box" id="submission-content-box">
+                <p><strong>Học phần & Lớp:</strong> IT301 - Phát triển Ứng dụng Web (IT301.01)</p>
+                <p><strong>Thời gian nộp:</strong> 26/11/2026 10:15 (Đúng hạn)</p>
+                <p><strong>Liên kết bài làm:</strong> <a href="https://github.com/khoi23004067/eduportal-dashboard" target="_blank" rel="noopener noreferrer">https://github.com/khoi23004067/eduportal-dashboard</a></p>
+                <p><strong>Tệp đính kèm:</strong> <a href="files/23004067_Lab04_Dashboard.zip" download>23004067_Lab04_Dashboard.zip (1.2 MB)</a></p>
+                <p><strong>Ghi chú của sinh viên:</strong></p>
+                <blockquote>
+                  "Em đã hoàn thiện cấu trúc HTML5 ngữ nghĩa cho toàn bộ các phân mục theo yêu cầu của đề bài."
+                </blockquote>
+              </div>
+
+              <hr />
+
+              <!-- Biểu mẫu nhập điểm và nhận xét -->
+              <form id="form-grade-submission" class="form-grid">
+                <input type="hidden" id="grade-submission-id" value="SUB101" />
+
+                <div class="form-group">
+                  <label for="grade-score">Điểm đánh giá (Thang 10) *</label>
+                  <input type="text" id="grade-score" required placeholder="VD: 9.0" />
+                </div>
+
+                <div class="form-group">
+                  <label for="grade-status-select">Trạng thái kết quả</label>
+                  <select id="grade-status-select">
+                    <option value="graded" selected>Hoàn tất chấm điểm</option>
+                    <option value="resubmit">Yêu cầu sinh viên nộp lại</option>
+                  </select>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="grade-feedback">Nhận xét & Góp ý gửi sinh viên *</label>
+                  <textarea id="grade-feedback" rows="4" required placeholder="Nhập nhận xét chi tiết về ưu điểm, lỗi cần khắc phục..."></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="notify-student-graded" checked /> Gửi thông báo điểm và nhận xét ngay cho sinh viên
+                  </label>
+                </div>
+
+                <div class="form-actions full-width">
+                  <button type="submit" class="btn-primary" id="btn-submit-grade">Lưu điểm & Nhận xét</button>
+                  <button type="button" class="btn-secondary" id="btn-next-submission">Lưu & Chấm bài tiếp theo →</button>
+                </div>
+              </form>
+            </div>
+          </article>
+        </div>
+      </section>

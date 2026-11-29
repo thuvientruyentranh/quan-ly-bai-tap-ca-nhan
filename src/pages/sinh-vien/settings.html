@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cài đặt hệ thống | Cổng Sinh viên</title>
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="../../css/sinh-vien.css" />
+</head>
+<body>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-mini-profile sidebar-account">
+        <img src="../../assets/images/đaiien.jpg" alt="Ảnh đại diện sinh viên" class="avatar-sm" />
+        <div class="user-meta">
+          <span class="user-name" id="header-student-name">Đang tải...</span>
+          <small class="user-id" id="header-student-id">MSSV: ---</small>
+        </div>
+      </div>
+      <p class="role-badge">Cổng Sinh Viên</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu sinh viên">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Tổng quan</span></a></li>
+        <li class="nav-item"><a href="subjects.html" class="nav-link"><span class="nav-icon">📚</span><span class="nav-text">Môn học</span></a></li>
+        <li class="nav-item"><a href="attendance.html" class="nav-link"><span class="nav-icon">📋</span><span class="nav-text">Điểm danh</span></a></li>
+        <li class="nav-item"><a href="assignments.html" class="nav-link"><span class="nav-icon">📝</span><span class="nav-text">Bài tập</span></a></li>
+        <li class="nav-item"><a href="exams.html" class="nav-link"><span class="nav-icon">⏱️</span><span class="nav-text">Kiểm tra trực tuyến</span></a></li>
+        <li class="nav-item"><a href="materials.html" class="nav-link"><span class="nav-icon">📁</span><span class="nav-text">Tài liệu học tập</span></a></li>
+        <li class="nav-item"><a href="academic-results.html" class="nav-link"><span class="nav-icon">🎓</span><span class="nav-text">Kết quả học tập</span></a></li>
+        <li class="nav-item"><a href="profile.html" class="nav-link"><span class="nav-icon">👤</span><span class="nav-text">Hồ sơ cá nhân</span></a></li>
+        <li class="nav-item active"><a href="settings.html" class="nav-link" aria-current="page"><span class="nav-icon">⚙️</span><span class="nav-text">Cài đặt hệ thống</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="btn-logout" class="btn-logout">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btn-toggle-sidebar" aria-label="Thu gọn menu">☰</button>
+        <div class="search-box">
+          <input type="search" id="global-search" placeholder="Tìm kiếm cài đặt, bảo mật, giao diện..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="semester-selector" aria-label="Chọn học kỳ">
+          <option value="2026-1" selected>Học kỳ 1 - Năm học 2026-2027</option>
+          <option value="2025-2">Học kỳ 2 - Năm học 2025-2026</option>
+          <option value="2025-1">Học kỳ 1 - Năm học 2025-2026</option>
+        </select>
+
+        <div class="datetime-widget" aria-label="Ngày giờ hiện tại">
+          <div class="date-display" title="Ngày tháng năm hiện tại">
+            <span class="widget-icon" aria-hidden="true">📅</span>
+            <time id="header-date" datetime="2026-11-26">26/11/2026</time>
+          </div>
+          <span class="datetime-divider" aria-hidden="true">|</span>
+          <div class="time-display" title="Giờ phút giây hiện tại">
+            <span class="widget-icon" aria-hidden="true">🕒</span>
+            <time id="header-time" datetime="14:32:00">14:32:00</time>
+          </div>
+        </div>
+
+        <button type="button" id="btn-quick-notify" class="icon-btn" aria-label="Thông báo">
+          🔔 <span class="badge-count" id="unread-notify-count">3</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="section-settings" class="dashboard-section active">
+        <div class="section-header">
+          <h1>Cài đặt hệ thống & Tài khoản</h1>
+          <div class="filter-group">
+            <a href="profile.html" class="btn-secondary">← Hồ sơ cá nhân</a>
+          </div>
+        </div>
+
+        <div class="two-cols-grid">
+          <article class="card" id="account-settings-card">
+            <div class="card-header">
+              <h2>Cài đặt tài khoản & Bảo mật</h2>
+            </div>
+            <div class="card-body">
+              <form id="form-change-password">
+                <div class="form-group">
+                  <label for="current-password">Mật khẩu hiện tại</label>
+                  <input type="password" id="current-password" required />
+                </div>
+                <div class="form-group">
+                  <label for="new-password">Mật khẩu mới</label>
+                  <input type="password" id="new-password" required />
+                </div>
+                <div class="form-group">
+                  <label for="confirm-password">Xác nhận mật khẩu mới</label>
+                  <input type="password" id="confirm-password" required />
+                </div>
+                <button type="submit" class="btn-primary">Đổi mật khẩu</button>
+              </form>
+
+              <hr />
+
+              <div class="notification-preferences">
+                <h4>Tùy chọn nhận thông báo</h4>
+                <label class="checkbox-label">
+                  <input type="checkbox" checked /> Nhận email nhắc nhở trước hạn nộp bài tập 24 giờ
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" checked /> Nhận thông báo khi có điểm mới hoặc phản hồi
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" id="system-customization-card">
+            <div class="card-header">
+              <h2>Tùy chỉnh hệ thống & Chia sẻ hồ sơ</h2>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label for="theme-select">Giao diện hiển thị (Theme)</label>
+                <select id="theme-select">
+                  <option value="light" selected>Sáng (Xanh dương - Trắng - Xanh lá)</option>
+                  <option value="dark">Tối (Dark Mode)</option>
+                  <option value="system">Theo thiết bị</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="lang-select">Ngôn ngữ</label>
+                <select id="lang-select">
+                  <option value="vi" selected>Tiếng Việt</option>
+                  <option value="en">English</option>
+                </select>
+              </div>
+
+              <hr />
+
+              <div class="share-profile-box">
+                <h4>Chia sẻ hồ sơ học tập (E-Portfolio)</h4>
+                <p>Tạo liên kết công khai để chia sẻ bảng điểm và dự án học phần với nhà tuyển dụng hoặc giảng viên cố vấn.</p>
+                <div class="inline-form">
+                  <input type="url" id="public-portfolio-url" value="https://eduportal.vn/portfolio/23004067" readonly />
+                  <button type="button" id="btn-copy-portfolio" class="btn-secondary">Sao chép liên kết</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/src/js/logout.js"></script>
+  <script type="module" src="/src/js/student-page.js"></script>
+  <script src="js/settings.js" type="module"></script>
+</body>
+</html>

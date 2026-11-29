@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý người dùng | Cổng Quản trị</title>
+  <link rel="stylesheet" href="../../css/admin.css" />
+</head>
+<body>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-mini-profile sidebar-account">
+        <img src="../../assets/avatar-default.png" alt="Ảnh đại diện quản trị viên" class="avatar-sm" />
+        <div class="user-meta">
+          <span class="user-name" id="header-admin-name">Đặng Hoàn Khôi</span>
+          <small class="user-id" id="header-admin-id">ID: ADMIN-23004067</small>
+        </div>
+      </div>
+      <p class="role-badge">Quản Trị Hệ Thống</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu quản trị viên">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Tổng quan</span></a></li>
+        <li class="nav-item active"><a href="users.html" class="nav-link" aria-current="page"><span class="nav-icon">👥</span><span class="nav-text">Quản lý người dùng</span></a></li>
+        <li class="nav-item"><a href="roles.html" class="nav-link"><span class="nav-icon">🛡️</span><span class="nav-text">Quản lý phân quyền</span></a></li>
+        <li class="nav-item"><a href="subjects.html" class="nav-link"><span class="nav-icon">📚</span><span class="nav-text">Quản lý môn học</span></a></li>
+        <li class="nav-item"><a href="data-management.html" class="nav-link"><span class="nav-icon">🗄️</span><span class="nav-text">Quản lý dữ liệu</span></a></li>
+        <li class="nav-item"><a href="activity-logs.html" class="nav-link"><span class="nav-icon">📜</span><span class="nav-text">Nhật ký hoạt động</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="btn-logout" class="btn-logout">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btn-toggle-sidebar" aria-label="Thu gọn menu">☰</button>
+        <div class="search-box">
+          <input type="search" id="user-search-input" placeholder="Tìm theo tên, email hoặc mã số..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="filter-role" aria-label="Lọc theo vai trò">
+          <option value="all" selected>Tất cả vai trò</option>
+          <option value="sinh_vien">Sinh viên</option>
+          <option value="giang_vien">Giảng viên</option>
+          <option value="co_van_hoc_tap">Cố vấn học tập</option>
+          <option value="admin">Quản trị viên</option>
+        </select>
+
+        <select id="filter-status" aria-label="Lọc theo trạng thái">
+          <option value="all" selected>Tất cả trạng thái</option>
+          <option value="active">Đang hoạt động</option>
+          <option value="locked">Bị khóa</option>
+        </select>
+
+        <button type="button" id="btn-quick-notify" class="icon-btn" aria-label="Thông báo">
+          🔔 <span class="badge-count" id="unread-notify-count">3</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="section-admin-users" class="dashboard-section active">
+        <div class="section-header">
+          <h1>Quản lý người dùng</h1>
+          <p>Danh sách tài khoản, phân vai trò và kiểm soát trạng thái hoạt động trong hệ thống.</p>
+        </div>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Danh sách tài khoản</h2>
+            <button type="button" id="btn-open-add-user" class="btn-primary">+ Thêm tài khoản</button>
+          </div>
+
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="data-table" id="users-table">
+                <thead>
+                  <tr>
+                    <th>Mã số</th>
+                    <th>Họ và tên</th>
+                    <th>Email</th>
+                    <th>Vai trò</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="users-table-body">
+                  <tr>
+                    <td colspan="6">Đang tải danh sách người dùng...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/src/js/logout.js"></script>
+  <script type="module">
+    import { guardPage } from "/src/js/phan-quyen.js";
+
+    const current = await guardPage(["admin"]);
+    if (current) {
+      console.log("Đang quản lý người dùng với quyền Admin:", current.authUser.name);
+    }
+  </script>
+</body>
+</html>

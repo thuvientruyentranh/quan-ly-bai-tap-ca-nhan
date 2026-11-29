@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biểu đồ tiến độ học tập | Cổng Sinh viên</title>
+  <link rel="stylesheet" href="../../css/sinh-vien.css" />
+</head>
+<body>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-mini-profile sidebar-account">
+        <img src="../../assets/images/đaiien.jpg" alt="Ảnh đại diện sinh viên" class="avatar-sm" />
+        <div class="user-meta">
+          <span class="user-name" id="header-student-name">Đang tải...</span>
+          <small class="user-id" id="header-student-id">MSSV: ---</small>
+        </div>
+      </div>
+      <p class="role-badge">Cổng Sinh Viên</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu sinh viên">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Tổng quan</span></a></li>
+        <li class="nav-item"><a href="subjects.html" class="nav-link"><span class="nav-icon">📚</span><span class="nav-text">Môn học</span></a></li>
+        <li class="nav-item"><a href="attendance.html" class="nav-link"><span class="nav-icon">📋</span><span class="nav-text">Điểm danh</span></a></li>
+        <li class="nav-item"><a href="assignments.html" class="nav-link"><span class="nav-icon">📝</span><span class="nav-text">Bài tập</span></a></li>
+        <li class="nav-item"><a href="exams.html" class="nav-link"><span class="nav-icon">⏱️</span><span class="nav-text">Kiểm tra trực tuyến</span></a></li>
+        <li class="nav-item"><a href="materials.html" class="nav-link"><span class="nav-icon">📁</span><span class="nav-text">Tài liệu học tập</span></a></li>
+        <li class="nav-item active"><a href="academic-results.html" class="nav-link" aria-current="page"><span class="nav-icon">🎓</span><span class="nav-text">Kết quả học tập</span></a></li>
+        <li class="nav-item"><a href="profile.html" class="nav-link"><span class="nav-icon">👤</span><span class="nav-text">Hồ sơ cá nhân</span></a></li>
+        <li class="nav-item"><a href="settings.html" class="nav-link"><span class="nav-icon">⚙️</span><span class="nav-text">Cài đặt hệ thống</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="btn-logout" class="btn-logout">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btn-toggle-sidebar" aria-label="Thu gọn menu">☰</button>
+        <div class="search-box">
+          <input type="search" id="global-search" placeholder="Tìm kiếm học kỳ, tín chỉ, GPA..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="semester-selector" aria-label="Chọn học kỳ">
+          <option value="2026-1" selected>Học kỳ 1 - Năm học 2026-2027</option>
+          <option value="2025-2">Học kỳ 2 - Năm học 2025-2026</option>
+          <option value="2025-1">Học kỳ 1 - Năm học 2025-2026</option>
+        </select>
+
+        <div class="datetime-widget" aria-label="Ngày giờ hiện tại">
+          <div class="date-display" title="Ngày tháng năm hiện tại">
+            <span class="widget-icon" aria-hidden="true">📅</span>
+            <time id="header-date" datetime="2026-11-26">26/11/2026</time>
+          </div>
+          <span class="datetime-divider" aria-hidden="true">|</span>
+          <div class="time-display" title="Giờ phút giây hiện tại">
+            <span class="widget-icon" aria-hidden="true">🕒</span>
+            <time id="header-time" datetime="14:23:00">14:23:00</time>
+          </div>
+        </div>
+
+        <button type="button" id="btn-quick-notify" class="icon-btn" aria-label="Thông báo">
+          🔔 <span class="badge-count" id="unread-notify-count">3</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="section-academic-progress" class="dashboard-section active">
+        <div class="section-header">
+          <h1>Biểu đồ tiến độ học tập</h1>
+          <div class="filter-group">
+            <a href="academic-results.html" class="btn-secondary">Bảng điểm</a>
+            <a href="academic-ranking.html" class="btn-primary">Xếp loại học lực</a>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="progress-quick-stats">
+          <article class="stat-card">
+            <h3>Tín chỉ tích lũy</h3>
+            <p class="stat-value" id="stat-earned-credits">86 / 135</p>
+            <span class="stat-note">Hoàn thành 63.7% chương trình</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>GPA Tích lũy (Hệ 4)</h3>
+            <p class="stat-value" id="stat-cumulative-gpa">3.45</p>
+            <span class="stat-note">Tăng +0.12 so với học kỳ trước</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Điểm TB HK gần nhất</h3>
+            <p class="stat-value" id="stat-latest-sem-avg">8.42 / 10</p>
+            <span class="stat-note">Học kỳ 2 - Năm học 2025-2026</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Môn đạt điểm A / A+</h3>
+            <p class="stat-value" id="stat-high-grade-count">11</p>
+            <span class="stat-note">Chiếm 38% số học phần đã xong</span>
+          </article>
+        </div>
+
+        <article class="card" id="progress-chart-card">
+          <div class="card-header">
+            <h2>Biểu đồ điểm trung bình & Tín chỉ qua các học kỳ</h2>
+            <select id="progress-chart-metric" aria-label="Chọn chỉ số biểu đồ">
+              <option value="gpa" selected>GPA (Hệ 4) & Điểm TB (Hệ 10)</option>
+              <option value="credits">Tín chỉ đăng ký & Tín chỉ tích lũy</option>
+            </select>
+          </div>
+          <div class="card-body">
+            <div class="chart-container">
+              <canvas id="gpa-progress-chart" aria-label="Biểu đồ tiến độ học tập qua các học kỳ" role="img"></canvas>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="semester-progress-table-card">
+          <div class="card-header">
+            <h2>Tổng hợp tiến độ từng học kỳ</h2>
+          </div>
+          <div class="card-body">
+            <table class="data-table" id="semester-progress-table">
+              <thead>
+                <tr>
+                  <th>Học kỳ</th>
+                  <th>TC đăng ký</th>
+                  <th>TC tích lũy</th>
+                  <th>Điểm TB (Hệ 10)</th>
+                  <th>GPA Học kỳ (Hệ 4)</th>
+                  <th>GPA Tích lũy</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>HK1 2023-2024</td>
+                  <td>16</td>
+                  <td>16</td>
+                  <td>7.85</td>
+                  <td>3.18</td>
+                  <td>3.18</td>
+                </tr>
+                <tr>
+                  <td>HK2 2023-2024</td>
+                  <td>18</td>
+                  <td>34</td>
+                  <td>8.12</td>
+                  <td>3.32</td>
+                  <td>3.25</td>
+                </tr>
+                <tr>
+                  <td>HK1 2024-2025</td>
+                  <td>17</td>
+                  <td>51</td>
+                  <td>8.28</td>
+                  <td>3.41</td>
+                  <td>3.30</td>
+                </tr>
+                <tr>
+                  <td>HK2 2025-2026</td>
+                  <td>18</td>
+                  <td>86</td>
+                  <td>8.42</td>
+                  <td>3.54</td>
+                  <td>3.45</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/src/js/logout.js"></script>
+  <script type="module" src="/src/js/student-page.js"></script>
+  <script src="js/academic-progress.js" type="module"></script>
+</body>
+</html>

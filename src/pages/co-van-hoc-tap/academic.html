@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theo dõi Học tập & GPA | Cố vấn Học tập</title>
+  <link rel="stylesheet" href="../../css/co-van.css" />
+</head>
+<body>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-mini-profile sidebar-account">
+        <img src="../../assets/avatar-default.png" alt="Ảnh đại diện cố vấn học tập" class="avatar-sm" />
+        <div class="user-meta">
+          <span class="user-name" id="header-advisor-name">Đặng Hoàn Khôi</span>
+          <small class="user-id" id="header-advisor-id">CVHT: 23004067</small>
+        </div>
+      </div>
+      <p class="role-badge">Cố Vấn Học Tập</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu cố vấn học tập">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Tổng quan</span></a></li>
+        <li class="nav-item"><a href="classes.html" class="nav-link"><span class="nav-icon">🏫</span><span class="nav-text">Lớp phụ trách</span></a></li>
+        <li class="nav-item"><a href="students.html" class="nav-link"><span class="nav-icon">🎓</span><span class="nav-text">Danh sách sinh viên</span></a></li>
+        <li class="nav-item active"><a href="academic.html" class="nav-link" aria-current="page"><span class="nav-icon">📈</span><span class="nav-text">Kết quả & GPA</span></a></li>
+        <li class="nav-item"><a href="assignments.html" class="nav-link"><span class="nav-icon">📝</span><span class="nav-text">Tiến độ bài tập</span></a></li>
+        <li class="nav-item"><a href="consulting.html" class="nav-link"><span class="nav-icon">💬</span><span class="nav-text">Tư vấn & Hỗ trợ</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="btn-logout" class="btn-logout">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btn-toggle-sidebar" aria-label="Thu gọn menu">☰</button>
+        <div class="search-box">
+          <input type="search" id="global-search" placeholder="Tìm MSSV, tên sinh viên, mức GPA..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="semester-selector" aria-label="Chọn học kỳ">
+          <option value="2026-1" selected>Học kỳ 1 - Năm học 2026-2027</option>
+          <option value="2025-2">Học kỳ 2 - Năm học 2025-2026</option>
+          <option value="2025-1">Học kỳ 1 - Năm học 2025-2026</option>
+        </select>
+
+        <div class="datetime-widget" aria-label="Ngày giờ hiện tại">
+          <div class="date-display" title="Ngày tháng năm hiện tại">
+            <span class="widget-icon" aria-hidden="true">📅</span>
+            <time id="header-date" datetime="2026-11-26">26/11/2026</time>
+          </div>
+          <span class="datetime-divider" aria-hidden="true">|</span>
+          <div class="time-display" title="Giờ phút giây hiện tại">
+            <span class="widget-icon" aria-hidden="true">🕒</span>
+            <time id="header-time" datetime="19:05:00">19:05:00</time>
+          </div>
+        </div>
+
+        <button type="button" id="btn-quick-notify" class="icon-btn" aria-label="Thông báo">
+          🔔 <span class="badge-count" id="unread-notify-count">3</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="section-advisor-academic" class="dashboard-section active">
+        <div class="section-header">
+          <h1>Theo dõi kết quả học tập & GPA</h1>
+          <div class="filter-group">
+            <a href="students.html" class="btn-secondary">Danh sách sinh viên</a>
+            <a href="consulting.html" class="btn-primary">Đặt lịch tư vấn học vụ</a>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="advisor-academic-stats">
+          <article class="stat-card">
+            <h3>GPA Trung bình lớp</h3>
+            <p class="stat-value" id="stat-class-gpa">3.24</p>
+            <span class="stat-note">Hệ 4.0 • HK1 2026-2027</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Sinh viên xếp loại Giỏi / Xuất sắc</h3>
+            <p class="stat-value" id="stat-honor-students">18</p>
+            <span class="stat-note">Chiếm 36% sĩ số phụ trách</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Cảnh báo học tập / Nợ môn</h3>
+            <p class="stat-value" id="stat-warning-students">4</p>
+            <span class="stat-note">Cần rà soát đăng ký học phần</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Tín chỉ tích lũy trung bình</h3>
+            <p class="stat-value" id="stat-avg-credits">82 TC</p>
+            <span class="stat-note">Đúng tiến độ khóa học</span>
+          </article>
+        </div>
+
+        <article class="card" id="academic-standing-table-card">
+          <div class="card-header">
+            <h2>Bảng theo dõi học lực sinh viên</h2>
+            <div class="filter-group">
+              <select id="filter-standing" aria-label="Lọc theo mức học lực">
+                <option value="all" selected>Tất cả mức học lực</option>
+                <option value="excellent">Xuất sắc / Giỏi (&ge; 3.20)</option>
+                <option value="good">Khá (2.50 - 3.19)</option>
+                <option value="warning">Cần hỗ trợ / Cảnh báo (&lt; 2.50)</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body">
+            <table class="data-table" id="advisor-academic-table">
+              <thead>
+                <tr>
+                  <th>MSSV</th>
+                  <th>Họ và tên</th>
+                  <th>Lớp</th>
+                  <th>TC tích lũy</th>
+                  <th>GPA HK</th>
+                  <th>GPA Tích lũy</th>
+                  <th>Trạng thái</th>
+                  <th>Hỗ trợ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>23004067</td>
+                  <td>Đặng Hoàn Khôi</td>
+                  <td>CNTT-K23</td>
+                  <td>86 / 135</td>
+                  <td>3.54</td>
+                  <td><strong>3.45</strong></td>
+                  <td><span class="status status-present">Giỏi</span></td>
+                  <td><a href="consulting.html?mssv=23004067" class="btn-sm">Ghi nhận</a></td>
+                </tr>
+                <tr>
+                  <td>23004088</td>
+                  <td>Lê Gia Huy</td>
+                  <td>CNTT-K23</td>
+                  <td>74 / 135</td>
+                  <td>2.15</td>
+                  <td><strong>2.32</strong></td>
+                  <td><span class="status status-overdue">Cảnh báo</span></td>
+                  <td><a href="consulting.html?mssv=23004088" class="btn-sm">Tư vấn ngay</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../js/co-van-hoc-tap/academic.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kết quả học tập & Bảng điểm | Cổng Sinh viên</title>
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="../../css/sinh-vien.css" />
+</head>
+<body>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-mini-profile sidebar-account">
+        <img src="../../assets/images/đaiien.jpg" alt="Ảnh đại diện sinh viên" class="avatar-sm" />
+        <div class="user-meta">
+          <span class="user-name" id="header-student-name">Đang tải...</span>
+          <small class="user-id" id="header-student-id">MSSV: ---</small>
+        </div>
+      </div>
+      <p class="role-badge">Cổng Sinh Viên</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu sinh viên">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Tổng quan</span></a></li>
+        <li class="nav-item"><a href="subjects.html" class="nav-link"><span class="nav-icon">📚</span><span class="nav-text">Môn học</span></a></li>
+        <li class="nav-item"><a href="attendance.html" class="nav-link"><span class="nav-icon">📋</span><span class="nav-text">Điểm danh</span></a></li>
+        <li class="nav-item"><a href="assignments.html" class="nav-link"><span class="nav-icon">📝</span><span class="nav-text">Bài tập</span></a></li>
+        <li class="nav-item"><a href="exams.html" class="nav-link"><span class="nav-icon">⏱️</span><span class="nav-text">Kiểm tra trực tuyến</span></a></li>
+        <li class="nav-item"><a href="materials.html" class="nav-link"><span class="nav-icon">📁</span><span class="nav-text">Tài liệu học tập</span></a></li>
+        <li class="nav-item active"><a href="academic-results.html" class="nav-link" aria-current="page"><span class="nav-icon">🎓</span><span class="nav-text">Kết quả học tập</span></a></li>
+        <li class="nav-item"><a href="profile.html" class="nav-link"><span class="nav-icon">👤</span><span class="nav-text">Hồ sơ cá nhân</span></a></li>
+        <li class="nav-item"><a href="settings.html" class="nav-link"><span class="nav-icon">⚙️</span><span class="nav-text">Cài đặt hệ thống</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="btn-logout" class="btn-logout">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btn-toggle-sidebar" aria-label="Thu gọn menu">☰</button>
+        <div class="search-box">
+          <input type="search" id="global-search" placeholder="Tìm kiếm mã học phần, tên môn, điểm..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="semester-selector" aria-label="Chọn học kỳ">
+          <option value="2026-1" selected>Học kỳ 1 - Năm học 2026-2027</option>
+          <option value="2025-2">Học kỳ 2 - Năm học 2025-2026</option>
+          <option value="2025-1">Học kỳ 1 - Năm học 2025-2026</option>
+        </select>
+
+        <div class="datetime-widget" aria-label="Ngày giờ hiện tại">
+          <div class="date-display" title="Ngày tháng năm hiện tại">
+            <span class="widget-icon" aria-hidden="true">📅</span>
+            <time id="header-date" datetime="2026-11-26">26/11/2026</time>
+          </div>
+          <span class="datetime-divider" aria-hidden="true">|</span>
+          <div class="time-display" title="Giờ phút giây hiện tại">
+            <span class="widget-icon" aria-hidden="true">🕒</span>
+            <time id="header-time" datetime="14:23:00">14:23:00</time>
+          </div>
+        </div>
+
+        <button type="button" id="btn-quick-notify" class="icon-btn" aria-label="Thông báo">
+          🔔 <span class="badge-count" id="unread-notify-count">3</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="section-results" class="dashboard-section active">
+        <div class="section-header">
+          <h1>Kết quả học tập</h1>
+          <div class="filter-group">
+            <a href="academic-progress.html" class="btn-secondary">Biểu đồ tiến độ</a>
+            <a href="academic-ranking.html" class="btn-secondary">Xếp loại học lực</a>
+            <button type="button" id="btn-export-transcript" class="btn-primary">Xuất bảng điểm (PDF)</button>
+          </div>
+        </div>
+
+        <div class="academic-standing-banner" id="academic-standing">
+          <div class="standing-item">
+            <span>Tín chỉ tích lũy</span>
+            <strong>86 / 135 TC</strong>
+          </div>
+          <div class="standing-item">
+            <span>Điểm TB Học kỳ (Hệ 10)</span>
+            <strong>8.42</strong>
+          </div>
+          <div class="standing-item">
+            <span>GPA Tích lũy (Hệ 4)</span>
+            <strong>3.45</strong>
+          </div>
+          <div class="standing-item">
+            <span>Xếp loại học lực</span>
+            <strong class="rank-badge">Giỏi</strong>
+          </div>
+        </div>
+
+        <article class="card" id="transcript-card">
+          <div class="card-header">
+            <h2>Bảng điểm học kỳ / toàn khóa</h2>
+            <div class="filter-group">
+              <select id="transcript-view-mode" aria-label="Chế độ xem bảng điểm">
+                <option value="semester" selected>Theo học kỳ hiện tại (HK1 2026-2027)</option>
+                <option value="all">Bảng điểm toàn khóa</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body">
+            <table class="data-table" id="transcript-table">
+              <thead>
+                <tr>
+                  <th>Mã HP</th>
+                  <th>Tên học phần</th>
+                  <th>Số TC</th>
+                  <th>Chuyên cần</th>
+                  <th>Bài tập</th>
+                  <th>Giữa kỳ</th>
+                  <th>Cuối kỳ</th>
+                  <th>Tổng kết (10)</th>
+                  <th>Điểm chữ</th>
+                  <th>Hệ 4</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>IT301</td>
+                  <td>Phát triển Ứng dụng Web</td>
+                  <td>3</td>
+                  <td>10.0</td>
+                  <td>9.0</td>
+                  <td>8.5</td>
+                  <td>--</td>
+                  <td>--</td>
+                  <td>Đang học</td>
+                  <td>--</td>
+                </tr>
+                <tr>
+                  <td>IT204</td>
+                  <td>Cơ sở Dữ liệu</td>
+                  <td>3</td>
+                  <td>10.0</td>
+                  <td>8.5</td>
+                  <td>8.0</td>
+                  <td>8.5</td>
+                  <td><strong>8.5</strong></td>
+                  <td><strong>A</strong></td>
+                  <td><strong>3.7</strong></td>
+                </tr>
+                <tr>
+                  <td>IT202</td>
+                  <td>Cấu trúc Dữ liệu & Giải thuật</td>
+                  <td>4</td>
+                  <td>9.0</td>
+                  <td>8.0</td>
+                  <td>7.5</td>
+                  <td>8.0</td>
+                  <td><strong>8.0</strong></td>
+                  <td><strong>B+</strong></td>
+                  <td><strong>3.5</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/src/js/logout.js"></script>
+  <script type="module" src="/src/js/student-page.js"></script>
+  <script src="js/academic-results.js" type="module"></script>
+</body>
+</html>

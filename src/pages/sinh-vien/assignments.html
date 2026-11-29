@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập | Cổng Sinh viên</title>
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="../../css/sinh-vien.css" />
+</head>
+<body>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-mini-profile sidebar-account">
+        <img src="../../assets/images/đaiien.jpg" alt="Ảnh đại diện sinh viên" class="avatar-sm" />
+        <div class="user-meta">
+          <span class="user-name" id="header-student-name">Đang tải...</span>
+          <small class="user-id" id="header-student-id">MSSV: ---</small>
+        </div>
+      </div>
+      <p class="role-badge">Cổng Sinh Viên</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu sinh viên">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Tổng quan</span></a></li>
+        <li class="nav-item"><a href="subjects.html" class="nav-link"><span class="nav-icon">📚</span><span class="nav-text">Môn học</span></a></li>
+        <li class="nav-item"><a href="attendance.html" class="nav-link"><span class="nav-icon">📋</span><span class="nav-text">Điểm danh</span></a></li>
+        <li class="nav-item active"><a href="assignments.html" class="nav-link" aria-current="page"><span class="nav-icon">📝</span><span class="nav-text">Bài tập</span></a></li>
+        <li class="nav-item"><a href="exams.html" class="nav-link"><span class="nav-icon">⏱️</span><span class="nav-text">Kiểm tra trực tuyến</span></a></li>
+        <li class="nav-item"><a href="materials.html" class="nav-link"><span class="nav-icon">📁</span><span class="nav-text">Tài liệu học tập</span></a></li>
+        <li class="nav-item"><a href="academic-results.html" class="nav-link"><span class="nav-icon">🎓</span><span class="nav-text">Kết quả học tập</span></a></li>
+        <li class="nav-item"><a href="profile.html" class="nav-link"><span class="nav-icon">👤</span><span class="nav-text">Hồ sơ cá nhân</span></a></li>
+        <li class="nav-item"><a href="settings.html" class="nav-link"><span class="nav-icon">⚙️</span><span class="nav-text">Cài đặt hệ thống</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="btn-logout" class="btn-logout">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btn-toggle-sidebar" aria-label="Thu gọn menu">☰</button>
+        <div class="search-box">
+          <input type="search" id="global-search" placeholder="Tìm kiếm bài tập, môn học, hạn nộp..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="semester-selector" aria-label="Chọn học kỳ">
+          <option value="2026-1" selected>Học kỳ 1 - Năm học 2026-2027</option>
+          <option value="2025-2">Học kỳ 2 - Năm học 2025-2026</option>
+          <option value="2025-1">Học kỳ 1 - Năm học 2025-2026</option>
+        </select>
+
+        <div class="datetime-widget" aria-label="Ngày giờ hiện tại">
+          <div class="date-display" title="Ngày tháng năm hiện tại">
+            <span class="widget-icon" aria-hidden="true">📅</span>
+            <time id="header-date" datetime="2026-11-26">26/11/2026</time>
+          </div>
+          <span class="datetime-divider" aria-hidden="true">|</span>
+          <div class="time-display" title="Giờ phút giây hiện tại">
+            <span class="widget-icon" aria-hidden="true">🕒</span>
+            <time id="header-time" datetime="14:25:00">14:25:00</time>
+          </div>
+        </div>
+
+        <button type="button" id="btn-quick-notify" class="icon-btn" aria-label="Thông báo">
+          🔔 <span class="badge-count" id="unread-notify-count">3</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="section-assignments" class="dashboard-section active">
+        <div class="section-header">
+          <h1>Quản lý Bài tập</h1>
+          <div class="filter-group">
+            <a href="assignment-detail.html" class="btn-secondary">Chi tiết & Phản hồi</a>
+            <button type="button" id="btn-open-create-assignment" class="btn-primary">+ Thêm / Tạo bài tập</button>
+          </div>
+        </div>
+
+        <article class="card" id="assignment-list-card">
+          <div class="card-header">
+            <h2>Danh sách bài tập</h2>
+            <div class="filter-group">
+              <select id="filter-assignment-course" aria-label="Lọc theo môn">
+                <option value="all">Tất cả môn học</option>
+                <option value="IT301">Phát triển Ứng dụng Web</option>
+                <option value="IT305">Mạng Máy Tính</option>
+              </select>
+              <select id="filter-assignment-status" aria-label="Lọc theo trạng thái">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="pending">Chưa nộp</option>
+                <option value="submitted">Đã nộp</option>
+                <option value="graded">Đã chấm điểm</option>
+                <option value="overdue">Quá hạn</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body">
+            <table class="data-table" id="assignments-table">
+              <thead>
+                <tr>
+                  <th>Tiêu đề bài tập</th>
+                  <th>Môn học</th>
+                  <th>Loại</th>
+                  <th>Hạn nộp</th>
+                  <th>Trạng thái</th>
+                  <th>Điểm</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Lab 04: Xây dựng trang Dashboard HTML</td>
+                  <td>IT301 - Lập trình Web</td>
+                  <td>Bài tập môn học</td>
+                  <td>27/11/2026 23:59</td>
+                  <td><span class="status status-pending">Chưa nộp</span></td>
+                  <td>--</td>
+                  <td>
+                    <button type="button" class="btn-sm btn-submit-work">Nộp bài</button>
+                    <a href="assignment-detail.html?id=LAB04" class="btn-sm">Chi tiết</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Lab 03: Thiết kế ERD & Truy vấn SQL</td>
+                  <td>IT204 - Cơ sở Dữ liệu</td>
+                  <td>Bài tập môn học</td>
+                  <td>15/11/2026 23:59</td>
+                  <td><span class="status status-graded">Đã chấm điểm</span></td>
+                  <td><strong>9.0 / 10</strong></td>
+                  <td>
+                    <a href="assignment-detail.html?id=LAB03" class="btn-sm">Xem phản hồi</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <div class="two-cols-grid">
+          <article class="card" id="create-assignment-card">
+            <div class="card-header">
+              <h2>Thêm / Tạo bài tập cá nhân & nhóm</h2>
+            </div>
+            <div class="card-body">
+              <form id="form-create-assignment" class="form-grid">
+                <div class="form-group full-width">
+                  <label for="new-assign-title">Tiêu đề bài tập / nhiệm vụ *</label>
+                  <input type="text" id="new-assign-title" required placeholder="VD: Ôn tập chương 4 - Giao thức TCP/UDP" />
+                </div>
+
+                <div class="form-group">
+                  <label for="new-assign-course">Thuộc học phần</label>
+                  <select id="new-assign-course">
+                    <option value="IT301">IT301 - Phát triển Ứng dụng Web</option>
+                    <option value="IT305">IT305 - Mạng Máy Tính</option>
+                    <option value="OTHER">Tự học / Dự án cá nhân</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="new-assign-deadline">Hạn hoàn thành *</label>
+                  <input type="datetime-local" id="new-assign-deadline" required />
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="new-assign-desc">Mô tả yêu cầu / Ghi chú</label>
+                  <textarea id="new-assign-desc" rows="3" placeholder="Nhập nội dung cần thực hiện..."></textarea>
+                </div>
+
+                <div class="form-actions full-width">
+                  <button type="submit" class="btn-primary">Lưu bài tập</button>
+                  <button type="reset" class="btn-secondary">Làm mới</button>
+                </div>
+              </form>
+            </div>
+          </article>
+
+          <article class="card" id="submit-assignment-card">
+            <div class="card-header">
+              <h2>Nộp bài tập: <span id="submit-target-name">Lab 04: Xây dựng trang Dashboard HTML</span></h2>
+            </div>
+            <div class="card-body">
+              <form id="form-submit-assignment">
+                <div class="form-group">
+                  <label for="submission-file">Tải lên tệp bài làm (.zip, .pdf, .docx, .html)</label>
+                  <input type="file" id="submission-file" multiple />
+                </div>
+
+                <div class="form-group">
+                  <label for="submission-link">Hoặc dán liên kết GitHub / Google Drive</label>
+                  <input type="url" id="submission-link" placeholder="https://github.com/username/project" />
+                </div>
+
+                <div class="form-group">
+                  <label for="submission-note">Ghi chú gửi giảng viên</label>
+                  <textarea id="submission-note" rows="3" placeholder="Ghi chú về cách chạy chương trình hoặc thành viên nhóm..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary">Xác nhận nộp bài</button>
+              </form>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/src/js/logout.js"></script>
+  <script type="module" src="/src/js/student-page.js"></script>
+  <script src="js/assignments.js" type="module"></script>
+</body>
+</html>
