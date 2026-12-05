@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiểm tra trực tuyến | Cổng Sinh viên</title>
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="../../css/sinh-vien.css" />
+</head>
+<body>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-mini-profile sidebar-account">
+        <img src="../../assets/images/đaiien.jpg" alt="Ảnh đại diện sinh viên" class="avatar-sm" />
+        <div class="user-meta">
+          <span class="user-name" id="header-student-name">Đang tải...</span>
+          <small class="user-id" id="header-student-id">MSSV: ---</small>
+        </div>
+      </div>
+      <p class="role-badge">Cổng Sinh Viên</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu sinh viên">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Tổng quan</span></a></li>
+        <li class="nav-item"><a href="subjects.html" class="nav-link"><span class="nav-icon">📚</span><span class="nav-text">Môn học</span></a></li>
+        <li class="nav-item"><a href="attendance.html" class="nav-link"><span class="nav-icon">📋</span><span class="nav-text">Điểm danh</span></a></li>
+        <li class="nav-item"><a href="assignments.html" class="nav-link"><span class="nav-icon">📝</span><span class="nav-text">Bài tập</span></a></li>
+        <li class="nav-item active"><a href="exams.html" class="nav-link" aria-current="page"><span class="nav-icon">⏱️</span><span class="nav-text">Kiểm tra trực tuyến</span></a></li>
+        <li class="nav-item"><a href="materials.html" class="nav-link"><span class="nav-icon">📁</span><span class="nav-text">Tài liệu học tập</span></a></li>
+        <li class="nav-item"><a href="academic-results.html" class="nav-link"><span class="nav-icon">🎓</span><span class="nav-text">Kết quả học tập</span></a></li>
+        <li class="nav-item"><a href="profile.html" class="nav-link"><span class="nav-icon">👤</span><span class="nav-text">Hồ sơ cá nhân</span></a></li>
+        <li class="nav-item"><a href="settings.html" class="nav-link"><span class="nav-icon">⚙️</span><span class="nav-text">Cài đặt hệ thống</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="btn-logout" class="btn-logout">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btn-toggle-sidebar" aria-label="Thu gọn menu">☰</button>
+        <div class="search-box">
+          <input type="search" id="global-search" placeholder="Tìm kiếm kỳ kiểm tra, môn học..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="semester-selector" aria-label="Chọn học kỳ">
+          <option value="2026-1" selected>Học kỳ 1 - Năm học 2026-2027</option>
+          <option value="2025-2">Học kỳ 2 - Năm học 2025-2026</option>
+          <option value="2025-1">Học kỳ 1 - Năm học 2025-2026</option>
+        </select>
+
+        <div class="datetime-widget" aria-label="Ngày giờ hiện tại">
+          <div class="date-display" title="Ngày tháng năm hiện tại">
+            <span class="widget-icon" aria-hidden="true">📅</span>
+            <time id="header-date" datetime="2026-11-26">26/11/2026</time>
+          </div>
+          <span class="datetime-divider" aria-hidden="true">|</span>
+          <div class="time-display" title="Giờ phút giây hiện tại">
+            <span class="widget-icon" aria-hidden="true">🕒</span>
+            <time id="header-time" datetime="14:29:00">14:29:00</time>
+          </div>
+        </div>
+
+        <button type="button" id="btn-quick-notify" class="icon-btn" aria-label="Thông báo">
+          🔔 <span class="badge-count" id="unread-notify-count">3</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="section-exams" class="dashboard-section active">
+        <div class="section-header">
+          <h1>Kiểm tra trực tuyến</h1>
+          <div class="filter-group">
+            <a href="exam-results.html" class="btn-secondary">Xem lại kết quả</a>
+            <a href="exam-room.html?exam=EX01" class="btn-primary">Vào phòng thi</a>
+          </div>
+        </div>
+
+        <article class="card" id="exam-schedule-card">
+          <div class="card-header">
+            <h2>Lịch kiểm tra sắp tới</h2>
+          </div>
+          <div class="card-body">
+            <table class="data-table" id="exam-schedule-table">
+              <thead>
+                <tr>
+                  <th>Kỳ kiểm tra</th>
+                  <th>Học phần</th>
+                  <th>Thời gian mở đề</th>
+                  <th>Thời lượng</th>
+                  <th>Trạng thái</th>
+                  <th>Hành động</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Kiểm tra Giữa kỳ (Trắc nghiệm)</td>
+                  <td>IT305 - Mạng Máy Tính</td>
+                  <td>30/11/2026 08:00 - 09:00</td>
+                  <td>45 phút</td>
+                  <td><span class="status status-open">Sẵn sàng vào thi</span></td>
+                  <td>
+                    <a href="exam-room.html?exam=EX01" class="btn-primary">Vào phòng thi</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Quiz Chương 3: JavaScript DOM</td>
+                  <td>IT301 - Lập trình Web</td>
+                  <td>05/12/2026 14:00 - 14:30</td>
+                  <td>20 phút</td>
+                  <td><span class="status status-upcoming">Chưa mở</span></td>
+                  <td>
+                    <button type="button" class="btn-secondary" disabled>Chờ đến giờ</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/src/js/clock.js"></script>
+  <script type="module" src="/src/js/logout.js"></script>
+  <script type="module" src="/src/js/student-page.js"></script>
+  <script src="js/exams.js" type="module"></script>
+</body>
+</html>

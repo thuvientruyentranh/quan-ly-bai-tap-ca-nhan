@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý Bài thi & Kiểm tra | Cổng Giảng viên</title>
+  <link rel="stylesheet" href="../../css/giang-vien.css" />
+</head>
+<body>
+
+  <!-- ================= THANH ĐIỀU HƯỚNG BÊN TRÁI (SIDEBAR) ================= -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-mini-profile sidebar-account">
+        <img src="assets/avatar-lecturer.png" alt="Ảnh đại diện giảng viên" class="avatar-sm" />
+        <div class="user-meta">
+          <span class="user-name" id="header-lecturer-name">ThS. Trần Minh Tuấn</span>
+          <small class="user-id" id="header-lecturer-id">Mã GV: GV0142</small>
+        </div>
+      </div>
+      <p class="role-badge">Cổng Giảng Viên</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu giảng viên">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text">Tổng quan</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="subjects.html" class="nav-link">
+            <span class="nav-icon">📚</span>
+            <span class="nav-text">Môn học</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="students.html" class="nav-link">
+            <span class="nav-icon">👨‍🎓</span>
+            <span class="nav-text">Sinh viên</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="assignments.html" class="nav-link">
+            <span class="nav-icon">📝</span>
+            <span class="nav-text">Bài tập</span>
+          </a>
+        </li>
+
+        <li class="nav-item active">
+          <a href="exams.html" class="nav-link" aria-current="page">
+            <span class="nav-icon">⏱️</span>
+            <span class="nav-text">Bài thi</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="grading.html" class="nav-link">
+            <span class="nav-icon">✅</span>
+            <span class="nav-text">Chấm điểm</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="btn-logout" class="btn-logout">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <script type="module" src="/src/js/clock.js"></script>
+  <script type="module" src="/src/js/logout.js"></script>
+
+  <!-- ================= KHUNG NỘI DUNG CHÍNH ================= -->
+  <div class="main-wrapper">
+
+    <!-- HEADER TRÊN CÙNG -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btn-toggle-sidebar" aria-label="Thu gọn menu">☰</button>
+        <div class="search-box">
+          <input type="search" id="global-search" placeholder="Tìm kiếm kỳ thi, môn học, câu hỏi..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="semester-selector" aria-label="Chọn học kỳ">
+          <option value="2026-1" selected>Học kỳ 1 - Năm học 2026-2027</option>
+          <option value="2025-2">Học kỳ 2 - Năm học 2025-2026</option>
+          <option value="2025-1">Học kỳ 1 - Năm học 2025-2026</option>
+        </select>
+
+        <div class="datetime-widget" aria-label="Ngày giờ hiện tại">
+          <div class="date-display" title="Ngày tháng năm hiện tại">
+            <span class="widget-icon" aria-hidden="true">📅</span>
+            <time id="header-date" datetime="2026-11-26">26/11/2026</time>
+          </div>
+          <span class="datetime-divider" aria-hidden="true">|</span>
+          <div class="time-display" title="Giờ phút giây hiện tại">
+            <span class="widget-icon" aria-hidden="true">🕒</span>
+            <time id="header-time" datetime="14:05:00">14:05:00</time>
+          </div>
+        </div>
+
+        <button type="button" id="btn-quick-notify" class="icon-btn" aria-label="Thông báo">
+          🔔 <span class="badge-count" id="unread-notify-count">4</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- NỘI DUNG BÀI THI -->
+    <main class="main-content">
+      <section id="section-exams" class="dashboard-section active">
+        <div class="section-header">
+          <h1>Quản lý Bài thi & Kiểm tra</h1>
+          <div class="filter-group">
+            <a href="grading.html" class="btn-secondary">Đi tới Chấm điểm</a>
+            <button type="button" id="btn-scroll-create-exam" class="btn-primary">+ Tạo bài kiểm tra mới</button>
+          </div>
+        </div>
+
+        <!-- THỐNG KÊ NHANH BÀI THI -->
+        <div class="stats-grid" id="exams-quick-stats">
+          <article class="stat-card">
+            <h3>Tổng số bài kiểm tra</h3>
+            <p class="stat-value" id="stat-total-exams">4</p>
+            <span class="stat-note">2 quiz nhanh • 2 kiểm tra giữa kỳ</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Đang mở / Sắp diễn ra</h3>
+            <p class="stat-value" id="stat-upcoming-exams">2</p>
+            <span class="stat-note">Kỳ gần nhất: 30/11/2026 08:00</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Đã hoàn thành</h3>
+            <p class="stat-value" id="stat-finished-exams">2</p>
+            <span class="stat-note">Điểm trung bình: 8.1 / 10</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Bài tự luận / Thi cần chấm</h3>
+            <p class="stat-value" id="stat-exams-to-grade">7</p>
+            <span class="stat-note">Trắc nghiệm đã tự động chấm</span>
+          </article>
+        </div>
+
+        <!-- FORM TẠO / CẤU HÌNH BÀI KIỂM TRA -->
+        <article class="card" id="exam-creator-card">
+          <div class="card-header">
+            <h2 id="exam-form-title">Tạo & Cấu hình Bài kiểm tra</h2>
+            <span class="badge-tag tag-important" id="exam-mode-badge">Chế độ: Tạo mới</span>
+          </div>
+
+          <div class="card-body">
+            <form id="form-manage-exam" class="form-grid">
+              <input type="hidden" id="edit-exam-id" value="" />
+
+              <div class="form-group">
+                <label for="exam-title">Tên bài kiểm tra / kỳ thi *</label>
+                <input type="text" id="exam-title" required placeholder="VD: Kiểm tra Giữa kỳ - Mạng Máy Tính" />
+              </div>
+
+              <div class="form-group">
+                <label for="exam-subject">Môn học *</label>
+                <select id="exam-subject" required>
+                  <option value="IT301">IT301 - Phát triển Ứng dụng Web</option>
+                  <option value="IT305">IT305 - Mạng Máy Tính</option>
+                  <option value="IT312">IT312 - Công nghệ Phần mềm</option>
+                  <option value="IT204">IT204 - Cơ sở Dữ liệu</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="exam-class">Lớp học phần áp dụng *</label>
+                <select id="exam-class" required>
+                  <option value="ALL">Tất cả lớp thuộc môn</option>
+                  <option value="IT301.01">IT301.01</option>
+                  <option value="IT301.02">IT301.02</option>
+                  <option value="IT305.01">IT305.01</option>
+                  <option value="IT305.02">IT305.02</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="exam-type">Hình thức kiểm tra</label>
+                <select id="exam-type">
+                  <option value="quiz">Trắc nghiệm trực tuyến</option>
+                  <option value="mixed">Trắc nghiệm kết hợp tự luận</option>
+                  <option value="practical">Thực hành / Nộp mã nguồn</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="exam-start-time">Thời gian mở đề *</label>
+                <input type="datetime-local" id="exam-start-time" required />
+              </div>
+
+              <div class="form-group">
+                <label for="exam-duration">Thời lượng làm bài (phút) *</label>
+                <input type="text" id="exam-duration" value="45" required />
+              </div>
+
+              <div class="form-group">
+                <label for="exam-question-count">Số lượng câu hỏi</label>
+                <input type="text" id="exam-question-count" value="20" />
+              </div>
+
+              <div class="form-group">
+                <label for="exam-status">Trạng thái bài thi</label>
+                <select id="exam-status">
+                  <option value="scheduled">Đã lên lịch</option>
+                  <option value="open">Đang mở thi</option>
+                  <option value="draft">Bản nháp</option>
+                  <option value="closed">Đã kết thúc</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="exam-instructions">Hướng dẫn & Quy định phòng thi</label>
+                <textarea id="exam-instructions" rows="3" placeholder="Quy định về số lần làm bài, trộn đề, xem lại đáp án sau khi nộp..."></textarea>
+              </div>
+
+              <div class="form-group full-width">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="exam-shuffle-questions" checked /> Tự động trộn thứ tự câu hỏi và đáp án
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="exam-show-result" /> Hiển thị điểm ngay sau khi sinh viên nộp bài
+                </label>
+              </div>
+
+              <div class="form-actions full-width">
+                <button type="submit" class="btn-primary" id="btn-save-exam">Lưu bài kiểm tra</button>
+                <button type="reset" class="btn-secondary" id="btn-cancel-edit-exam">Hủy / Làm mới</button>
+              </div>
+            </form>
+          </div>
+        </article>
+
+        <!-- DANH SÁCH CÁC BÀI KIỂM TRA ĐÃ TẠO -->
+        <article class="card" id="exams-management-card">
+          <div class="card-header">
+            <h2>Danh sách bài kiểm tra & kỳ thi</h2>
+            <div class="filter-group">
+              <select id="filter-exam-subject" aria-label="Lọc theo môn học">
+                <option value="all">Tất cả môn học</option>
+                <option value="IT301">IT301 - Phát triển Ứng dụng Web</option>
+                <option value="IT305">IT305 - Mạng Máy Tính</option>
+                <option value="IT312">IT312 - Công nghệ Phần mềm</option>
+                <option value="IT204">IT204 - Cơ sở Dữ liệu</option>
+              </select>
+
+              <select id="filter-exam-status" aria-label="Lọc theo trạng thái">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="scheduled">Đã lên lịch</option>
+                <option value="open">Đang mở thi</option>
+                <option value="closed">Đã kết thúc</option>
+                <option value="draft">Bản nháp</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <table class="data-table" id="lecturer-exams-table">
+              <thead>
+                <tr>
+                  <th>Tên bài kiểm tra</th>
+                  <th>Môn / Lớp HP</th>
+                  <th>Thời gian mở</th>
+                  <th>Thời lượng</th>
+                  <th>Đã làm bài</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-exam-id="EX01">
+                  <td><strong>Kiểm tra Giữa kỳ (Trắc nghiệm)</strong></td>
+                  <td>IT305 • IT305.01, IT305.02</td>
+                  <td>30/11/2026 08:00</td>
+                  <td>45 phút</td>
+                  <td>0 / 90 SV</td>
+                  <td><span class="status status-upcoming">Đã lên lịch</span></td>
+                  <td>
+                    <button type="button" class="btn-sm btn-edit-exam" data-id="EX01">Sửa</button>
+                    <button type="button" class="btn-sm btn-manage-questions" data-id="EX01">Câu hỏi</button>
+                    <button type="button" class="btn-sm btn-delete-exam" data-id="EX01">Xóa</button>
+                  </td>
+                </tr>
+
+                <tr data-exam-id="EX02">
+                  <td><strong>Quiz 01: HTML5 & Semantic Tags</strong></td>
+                  <td>IT301 • IT301.01, IT301.02</td>
+                  <td>10/10/2026 14:00</td>
+                  <td>20 phút</td>
+                  <td>84 / 84 SV</td>
+                  <td><span class="status status-graded">Đã kết thúc</span></td>
+                  <td>
+                    <a href="grading.html?exam=EX02" class="btn-sm">Xem kết quả</a>
+                    <button type="button" class="btn-sm btn-edit-exam" data-id="EX02">Sửa</button>
+                  </td>
+                </tr>
+
+                <tr data-exam-id="EX03">
+                  <td><strong>Kiểm tra Giữa kỳ: Phân tích yêu cầu</strong></td>
+                  <td>IT312 • IT312.01</td>
+                  <td>03/12/2026 07:30</td>
+                  <td>60 phút</td>
+                  <td>0 / 40 SV</td>
+                  <td><span class="status status-pending">Bản nháp</span></td>
+                  <td>
+                    <button type="button" class="btn-sm btn-edit-exam" data-id="EX03">Sửa & Xuất bản</button>
+                    <button type="button" class="btn-sm btn-delete-exam" data-id="EX03">Xóa</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/lecturer-exams.js" type="module"></script>
+</body>
+</html>

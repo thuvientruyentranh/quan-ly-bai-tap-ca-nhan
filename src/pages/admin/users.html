@@ -1,0 +1,176 @@
+    <!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tổng quan Quản trị | Cổng Quản trị</title>
+  <link rel="stylesheet" href="../../css/admin.css" />
+</head>
+<body>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-mini-profile sidebar-account">
+        <img src="../../assets/avatar-default.png" alt="Ảnh đại diện quản trị viên" class="avatar-sm" />
+        <div class="user-meta">
+          <span class="user-name" id="header-admin-name">Đặng Hoàn Khôi</span>
+          <small class="user-id" id="header-admin-id">ID: ADMIN-23004067</small>
+        </div>
+      </div>
+      <p class="role-badge">Quản Trị Hệ Thống</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu quản trị viên">
+      <ul class="nav-list">
+        <li class="nav-item active"><a href="dashboard.html" class="nav-link" aria-current="page"><span class="nav-icon">📊</span><span class="nav-text">Tổng quan</span></a></li>
+        <li class="nav-item"><a href="users.html" class="nav-link"><span class="nav-icon">👥</span><span class="nav-text">Quản lý người dùng</span></a></li>
+        <li class="nav-item"><a href="roles.html" class="nav-link"><span class="nav-icon">🛡️</span><span class="nav-text">Quản lý phân quyền</span></a></li>
+        <li class="nav-item"><a href="subjects.html" class="nav-link"><span class="nav-icon">📚</span><span class="nav-text">Quản lý môn học</span></a></li>
+        <li class="nav-item"><a href="data-management.html" class="nav-link"><span class="nav-icon">🗄️</span><span class="nav-text">Quản lý dữ liệu</span></a></li>
+        <li class="nav-item"><a href="activity-logs.html" class="nav-link"><span class="nav-icon">📜</span><span class="nav-text">Nhật ký hoạt động</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="btn-logout" class="btn-logout">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <script type="module" src="/src/js/logout.js"></script>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btn-toggle-sidebar" aria-label="Thu gọn menu">☰</button>
+        <div class="search-box">
+          <input type="search" id="global-search" placeholder="Tìm kiếm tài khoản, môn học, bài tập..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="semester-selector" aria-label="Chọn học kỳ">
+          <option value="2026-1" selected>Học kỳ 1 - Năm học 2026-2027</option>
+          <option value="2025-2">Học kỳ 2 - Năm học 2025-2026</option>
+          <option value="2025-1">Học kỳ 1 - Năm học 2025-2026</option>
+        </select>
+
+        <div class="datetime-widget" aria-label="Ngày giờ hiện tại">
+          <div class="date-display" title="Ngày tháng năm hiện tại">
+            <span class="widget-icon" aria-hidden="true">📅</span>
+            <time id="header-date" datetime="2026-11-26">26/11/2026</time>
+          </div>
+          <span class="datetime-divider" aria-hidden="true">|</span>
+          <div class="time-display" title="Giờ phút giây hiện tại">
+            <span class="widget-icon" aria-hidden="true">🕒</span>
+            <time id="header-time" datetime="14:43:00">14:43:00</time>
+          </div>
+        </div>
+
+        <button type="button" id="btn-quick-notify" class="icon-btn" aria-label="Thông báo">
+          🔔 <span class="badge-count" id="unread-notify-count">3</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="section-admin-overview" class="dashboard-section active">
+        <div class="section-header">
+          <h1>Tổng quan quản trị hệ thống</h1>
+          <p>Thống kê người dùng, bài tập, tài liệu và hoạt động toàn hệ thống.</p>
+        </div>
+
+        <div class="stats-grid" id="admin-quick-stats">
+          <article class="stat-card">
+            <h3>Tổng người dùng</h3>
+            <p class="stat-value" id="stat-total-users">1.428</p>
+            <span class="stat-note">1.380 Sinh viên • 42 Giảng viên • 6 Admin</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Bài tập & Tài liệu</h3>
+            <p class="stat-value" id="stat-total-assignments">312</p>
+            <span class="stat-note">194 bài tập • 118 tài liệu học tập</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Môn học đang mở</h3>
+            <p class="stat-value" id="stat-total-subjects">64</p>
+            <span class="stat-note"><a href="subjects.html">Quản lý danh sách môn học →</a></span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Hoạt động trong 24h</h3>
+            <p class="stat-value" id="stat-daily-activities">2.845</p>
+            <span class="stat-note"><a href="activity-logs.html">Xem nhật ký hoạt động →</a></span>
+          </article>
+        </div>
+
+        <div class="overview-two-cols">
+          <article class="card" id="admin-recent-logs-card">
+            <div class="card-header">
+              <h2>Hoạt động hệ thống gần đây</h2>
+              <a href="activity-logs.html" class="btn-link">Xem nhật ký →</a>
+            </div>
+            <div class="card-body">
+              <ul class="timeline-list" id="admin-recent-logs">
+                <li class="timeline-item type-class">
+                  <time datetime="2026-11-26T14:15">14:15 | Hôm nay</time>
+                  <div class="timeline-content">
+                    <strong>Cập nhật phân quyền vai trò Giảng viên</strong>
+                    <p>Bởi Đặng Hoàn Khôi • <a href="roles.html">Chi tiết phân quyền</a></p>
+                  </div>
+                </li>
+                <li class="timeline-item type-deadline">
+                  <time datetime="2026-11-26T11:20">11:20 | Hôm nay</time>
+                  <div class="timeline-content">
+                    <strong>Cập nhật dữ liệu bài tập Lab 04 (IT301)</strong>
+                    <p>Đồng bộ tài liệu & hạn nộp • <a href="data-management.html">Quản lý dữ liệu</a></p>
+                  </div>
+                </li>
+                <li class="timeline-item type-exam">
+                  <time datetime="2026-11-26T09:10">09:10 | Hôm nay</time>
+                  <div class="timeline-content">
+                    <strong>Khóa tạm thời 1 tài khoản vi phạm đăng nhập</strong>
+                    <p>Mã TK: SV-23004999 • <a href="users.html">Quản lý người dùng</a></p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card" id="admin-system-summary-card">
+            <div class="card-header">
+              <h2>Tình trạng vận hành</h2>
+              <a href="data-management.html" class="btn-link">Quản lý dữ liệu →</a>
+            </div>
+            <div class="card-body">
+              <ul class="notification-list" id="admin-summary-list">
+                <li class="notification-item unread">
+                  <span class="badge-tag tag-important">Người dùng</span>
+                  <h4>1.416 tài khoản đang hoạt động • 12 tài khoản bị khóa</h4>
+                  <p>Kiểm tra và xử lý yêu cầu mở khóa hoặc thêm tài khoản mới tại trang Người dùng.</p>
+                  <small><a href="users.html">Đi tới Quản lý người dùng</a></small>
+                </li>
+                <li class="notification-item unread">
+                  <span class="badge-tag tag-assignment">Bài tập & Tài liệu</span>
+                  <h4>89.4% bài tập đã có tệp đính kèm & tài liệu tham khảo</h4>
+                  <p>Theo dõi dung lượng và trạng thái tệp bài tập, tài liệu theo từng môn học.</p>
+                  <small><a href="data-management.html">Đi tới Quản lý dữ liệu</a></small>
+                </li>
+                <li class="notification-item">
+                  <span class="badge-tag tag-system">Hệ thống</span>
+                  <h4>Đồng bộ nhật ký đăng nhập & thao tác theo thời gian thực</h4>
+                  <p>Ghi nhận đầy đủ IP, thời gian và hành động của Admin, Giảng viên, Sinh viên.</p>
+                  <small><a href="activity-logs.html">Đi tới Nhật ký hoạt động</a></small>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../js/admin/dashboard.js" type="module"></script>
+</body>
+</html>

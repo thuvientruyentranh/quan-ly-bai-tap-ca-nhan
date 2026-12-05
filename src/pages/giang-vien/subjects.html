@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Môn học được phân công | Cổng Giảng viên</title>
+  <link rel="stylesheet" href="../../css/giang-vien.css" />
+</head>
+<body>
+
+  <!-- ================= THANH ĐIỀU HƯỚNG BÊN TRÁI (SIDEBAR) ================= -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-mini-profile sidebar-account">
+        <img src="assets/avatar-lecturer.png" alt="Ảnh đại diện giảng viên" class="avatar-sm" />
+        <div class="user-meta">
+          <span class="user-name" id="header-lecturer-name">ThS. Trần Minh Tuấn</span>
+          <small class="user-id" id="header-lecturer-id">Mã GV: GV0142</small>
+        </div>
+      </div>
+      <p class="role-badge">Cổng Giảng Viên</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu giảng viên">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text">Tổng quan</span>
+          </a>
+        </li>
+
+        <li class="nav-item active">
+          <a href="subjects.html" class="nav-link" aria-current="page">
+            <span class="nav-icon">📚</span>
+            <span class="nav-text">Môn học</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="students.html" class="nav-link">
+            <span class="nav-icon">👨‍🎓</span>
+            <span class="nav-text">Sinh viên</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="assignments.html" class="nav-link">
+            <span class="nav-icon">📝</span>
+            <span class="nav-text">Bài tập</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="exams.html" class="nav-link">
+            <span class="nav-icon">⏱️</span>
+            <span class="nav-text">Bài thi</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="grading.html" class="nav-link">
+            <span class="nav-icon">✅</span>
+            <span class="nav-text">Chấm điểm</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="btn-logout" class="btn-logout">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <!-- ================= KHUNG NỘI DUNG CHÍNH ================= -->
+  <div class="main-wrapper">
+
+    <!-- HEADER TRÊN CÙNG -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btn-toggle-sidebar" aria-label="Thu gọn menu">☰</button>
+        <div class="search-box">
+          <input type="search" id="global-search" placeholder="Tìm kiếm mã môn, tên học phần, lớp..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="semester-selector" aria-label="Chọn học kỳ">
+          <option value="2026-1" selected>Học kỳ 1 - Năm học 2026-2027</option>
+          <option value="2025-2">Học kỳ 2 - Năm học 2025-2026</option>
+          <option value="2025-1">Học kỳ 1 - Năm học 2025-2026</option>
+        </select>
+
+        <div class="datetime-widget" aria-label="Ngày giờ hiện tại">
+          <div class="date-display" title="Ngày tháng năm hiện tại">
+            <span class="widget-icon" aria-hidden="true">📅</span>
+            <time id="header-date" datetime="2026-11-26">26/11/2026</time>
+          </div>
+          <span class="datetime-divider" aria-hidden="true">|</span>
+          <div class="time-display" title="Giờ phút giây hiện tại">
+            <span class="widget-icon" aria-hidden="true">🕒</span>
+            <time id="header-time" datetime="14:04:00">14:04:00</time>
+          </div>
+        </div>
+
+        <button type="button" id="btn-quick-notify" class="icon-btn" aria-label="Thông báo">
+          🔔 <span class="badge-count" id="unread-notify-count">4</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- NỘI DUNG MÔN HỌC -->
+    <main class="main-content">
+      <section id="section-subjects" class="dashboard-section active">
+        <div class="section-header">
+          <h1>Môn học được phân công</h1>
+          <p>Danh sách học phần phụ trách trong học kỳ, tiến độ giảng dạy và điều hướng nhanh đến lớp sinh viên, bài tập, bài thi.</p>
+        </div>
+
+        <!-- THỐNG KÊ NHANH MÔN HỌC -->
+        <div class="stats-grid" id="subjects-quick-stats">
+          <article class="stat-card">
+            <h3>Học phần phụ trách</h3>
+            <p class="stat-value" id="stat-subjects-count">4</p>
+            <span class="stat-note">Tổng 12 tín chỉ giảng dạy</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Lớp học phần đang mở</h3>
+            <p class="stat-value" id="stat-sections-count">6</p>
+            <span class="stat-note">Đang hoạt động bình thường</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Tổng sinh viên theo học</h3>
+            <p class="stat-value" id="stat-enrolled-students">248</p>
+            <span class="stat-note">Phân bổ đều các lớp HP</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Tiến độ giáo trình TB</h3>
+            <p class="stat-value" id="stat-syllabus-progress">75%</p>
+            <span class="stat-note">Tuần 12 / 15 của học kỳ</span>
+          </article>
+        </div>
+
+        <!-- BỘ LỌC DANH SÁCH MÔN HỌC -->
+        <article class="card" id="subjects-filter-card">
+          <div class="card-header">
+            <h2>Danh sách môn học được phân công</h2>
+            <div class="filter-group">
+              <select id="filter-subject-type" aria-label="Lọc theo loại môn">
+                <option value="all">Tất cả học phần</option>
+                <option value="theory-lab">Lý thuyết & Thực hành</option>
+                <option value="theory">Chỉ lý thuyết</option>
+              </select>
+              <select id="filter-subject-status" aria-label="Lọc theo trạng thái">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="active">Đang giảng dạy</option>
+                <option value="completed">Đã hoàn thành</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="courses-grid" id="assigned-subjects-grid">
+              <!-- Môn 1 -->
+              <article class="course-card" data-subject-id="IT301">
+                <div class="course-banner">
+                  <span class="course-code">IT301 • 3 Tín chỉ</span>
+                </div>
+                <div class="course-body">
+                  <h3>Phát triển Ứng dụng Web</h3>
+                  <p class="course-lecturer">Lớp HP: IT301.01, IT301.02 • 84 SV</p>
+                  <p class="course-schedule-text">Lịch: Thứ 5 (Tiết 7-10) • Phòng B204</p>
+                  <div class="progress-wrapper">
+                    <label>Tiến độ giảng dạy: <strong>75%</strong></label>
+                    <progress value="75" max="100">75%</progress>
+                  </div>
+                  <div class="course-actions">
+                    <button type="button" class="btn-primary btn-select-subject" data-subject="IT301">Chi tiết</button>
+                    <a href="students.html?course=IT301" class="btn-secondary">Sinh viên</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Môn 2 -->
+              <article class="course-card" data-subject-id="IT305">
+                <div class="course-banner">
+                  <span class="course-code">IT305 • 3 Tín chỉ</span>
+                </div>
+                <div class="course-body">
+                  <h3>Mạng Máy Tính</h3>
+                  <p class="course-lecturer">Lớp HP: IT305.01, IT305.02 • 90 SV</p>
+                  <p class="course-schedule-text">Lịch: Thứ 3 (Tiết 1-4) • Phòng C102</p>
+                  <div class="progress-wrapper">
+                    <label>Tiến độ giảng dạy: <strong>80%</strong></label>
+                    <progress value="80" max="100">80%</progress>
+                  </div>
+                  <div class="course-actions">
+                    <button type="button" class="btn-primary btn-select-subject" data-subject="IT305">Chi tiết</button>
+                    <a href="students.html?course=IT305" class="btn-secondary">Sinh viên</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Môn 3 -->
+              <article class="course-card" data-subject-id="IT312">
+                <div class="course-banner">
+                  <span class="course-code">IT312 • 3 Tín chỉ</span>
+                </div>
+                <div class="course-body">
+                  <h3>Công nghệ Phần mềm</h3>
+                  <p class="course-lecturer">Lớp HP: IT312.01 • 40 SV</p>
+                  <p class="course-schedule-text">Lịch: Thứ 6 (Tiết 7-9) • Phòng B105</p>
+                  <div class="progress-wrapper">
+                    <label>Tiến độ giảng dạy: <strong>70%</strong></label>
+                    <progress value="70" max="100">70%</progress>
+                  </div>
+                  <div class="course-actions">
+                    <button type="button" class="btn-primary btn-select-subject" data-subject="IT312">Chi tiết</button>
+                    <a href="students.html?course=IT312" class="btn-secondary">Sinh viên</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Môn 4 -->
+              <article class="course-card" data-subject-id="IT204">
+                <div class="course-banner">
+                  <span class="course-code">IT204 • 3 Tín chỉ</span>
+                </div>
+                <div class="course-body">
+                  <h3>Cơ sở Dữ liệu</h3>
+                  <p class="course-lecturer">Lớp HP: IT204.03 • 34 SV</p>
+                  <p class="course-schedule-text">Lịch: Thứ 4 (Tiết 1-4) • Phòng A301</p>
+                  <div class="progress-wrapper">
+                    <label>Tiến độ giảng dạy: <strong>75%</strong></label>
+                    <progress value="75" max="100">75%</progress>
+                  </div>
+                  <div class="course-actions">
+                    <button type="button" class="btn-primary btn-select-subject" data-subject="IT204">Chi tiết</button>
+                    <a href="students.html?course=IT204" class="btn-secondary">Sinh viên</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </article>
+
+        <!-- BẢNG CHI TIẾT CÁC LỚP HỌC PHẦN ĐƯỢC PHÂN CÔNG -->
+        <article class="card" id="subject-sections-table-card">
+          <div class="card-header">
+            <h2>Bảng phân công lớp học phần chi tiết</h2>
+            <div class="filter-group">
+              <a href="assignments.html" class="btn-secondary">Quản lý bài tập</a>
+              <a href="exams.html" class="btn-primary">Quản lý bài thi</a>
+            </div>
+          </div>
+          <div class="card-body">
+            <table class="data-table" id="subjects-detail-table">
+              <thead>
+                <tr>
+                  <th>Mã HP</th>
+                  <th>Tên học phần</th>
+                  <th>Lớp HP</th>
+                  <th>Tín chỉ</th>
+                  <th>Sĩ số</th>
+                  <th>Lịch học & Phòng</th>
+                  <th>Trạng thái</th>
+                  <th>Liên kết nhanh</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>IT301</td>
+                  <td>Phát triển Ứng dụng Web</td>
+                  <td>IT301.01</td>
+                  <td>3</td>
+                  <td>42</td>
+                  <td>Thứ 5 (Tiết 7-10) • B204</td>
+                  <td><span class="status status-present">Đang dạy</span></td>
+                  <td>
+                    <a href="students.html?class=IT301.01" class="btn-sm">Sinh viên</a>
+                    <a href="assignments.html?course=IT301" class="btn-sm">Bài tập</a>
+                    <a href="exams.html?course=IT301" class="btn-sm">Bài thi</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>IT301</td>
+                  <td>Phát triển Ứng dụng Web</td>
+                  <td>IT301.02</td>
+                  <td>3</td>
+                  <td>42</td>
+                  <td>Thứ 7 (Tiết 1-4) • B204</td>
+                  <td><span class="status status-present">Đang dạy</span></td>
+                  <td>
+                    <a href="students.html?class=IT301.02" class="btn-sm">Sinh viên</a>
+                    <a href="assignments.html?course=IT301" class="btn-sm">Bài tập</a>
+                    <a href="exams.html?course=IT301" class="btn-sm">Bài thi</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>IT305</td>
+                  <td>Mạng Máy Tính</td>
+                  <td>IT305.01</td>
+                  <td>3</td>
+                  <td>45</td>
+                  <td>Thứ 3 (Tiết 1-4) • C102</td>
+                  <td><span class="status status-present">Đang dạy</span></td>
+                  <td>
+                    <a href="students.html?class=IT305.01" class="btn-sm">Sinh viên</a>
+                    <a href="assignments.html?course=IT305" class="btn-sm">Bài tập</a>
+                    <a href="exams.html?course=IT305" class="btn-sm">Bài thi</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>IT305</td>
+                  <td>Mạng Máy Tính</td>
+                  <td>IT305.02</td>
+                  <td>3</td>
+                  <td>45</td>
+                  <td>Thứ 3 (Tiết 7-10) • C102</td>
+                  <td><span class="status status-present">Đang dạy</span></td>
+                  <td>
+                    <a href="students.html?class=IT305.02" class="btn-sm">Sinh viên</a>
+                    <a href="assignments.html?course=IT305" class="btn-sm">Bài tập</a>
+                    <a href="exams.html?course=IT305" class="btn-sm">Bài thi</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- THÔNG TIN ĐỀ CƯƠNG & CƠ CẤU ĐIỂM HỌC PHẦN ĐANG CHỌN -->
+        <article class="card" id="selected-subject-info-card">
+          <div class="card-header">
+            <h2>Đề cương & Cơ cấu điểm: <span id="selected-subject-title">Phát triển Ứng dụng Web (IT301)</span></h2>
+          </div>
+          <div class="card-body">
+            <div class="course-meta-info">
+              <p><strong>Mục tiêu học phần:</strong> Thiết kế, phát triển và triển khai ứng dụng web hoàn chỉnh, tuân thủ chuẩn bảo mật và hiệu năng.</p>
+              <p><strong>Cơ cấu đánh giá:</strong> Chuyên cần (10%) • Bài tập thực hành (20%) • Kiểm tra giữa kỳ (20%) • Thi cuối kỳ (50%)</p>
+            </div>
+            <ul class="syllabus-list" id="lecturer-syllabus-list">
+              <li><strong>Giai đoạn 1 (Tuần 1 - 4):</strong> Nền tảng Web, HTML5 Semantic, CSS3 Layout & Responsive</li>
+              <li><strong>Giai đoạn 2 (Tuần 5 - 8):</strong> JavaScript hiện đại, DOM, bất đồng bộ & tiêu thụ API</li>
+              <li><strong>Giai đoạn 3 (Tuần 9 - 15):</strong> Xử lý dữ liệu phía máy chủ, bảo mật & đồ án môn học</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/src/js/clock.js"></script>
+  <script type="module" src="/src/js/logout.js"></script>
+  <script src="js/lecturer-subjects.js" type="module"></script>
+</body>
+</html>

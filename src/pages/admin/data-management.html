@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý dữ liệu bài tập & tài liệu | Cổng Quản trị</title>
+  <link rel="stylesheet" href="../../css/admin.css" />
+</head>
+<body>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-mini-profile sidebar-account">
+        <img src="../../assets/avatar-default.png" alt="Ảnh đại diện quản trị viên" class="avatar-sm" />
+        <div class="user-meta">
+          <span class="user-name" id="header-admin-name">Đặng Hoàn Khôi</span>
+          <small class="user-id" id="header-admin-id">ID: ADMIN-23004067</small>
+        </div>
+      </div>
+      <p class="role-badge">Quản Trị Hệ Thống</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu quản trị viên">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Tổng quan</span></a></li>
+        <li class="nav-item"><a href="users.html" class="nav-link"><span class="nav-icon">👥</span><span class="nav-text">Quản lý người dùng</span></a></li>
+        <li class="nav-item"><a href="roles.html" class="nav-link"><span class="nav-icon">🛡️</span><span class="nav-text">Quản lý phân quyền</span></a></li>
+        <li class="nav-item"><a href="subjects.html" class="nav-link"><span class="nav-icon">📚</span><span class="nav-text">Quản lý môn học</span></a></li>
+        <li class="nav-item active"><a href="data-management.html" class="nav-link" aria-current="page"><span class="nav-icon">🗄️</span><span class="nav-text">Quản lý dữ liệu</span></a></li>
+        <li class="nav-item"><a href="activity-logs.html" class="nav-link"><span class="nav-icon">📜</span><span class="nav-text">Nhật ký hoạt động</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="btn-logout" class="btn-logout">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <script type="module" src="/src/js/logout.js"></script>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btn-toggle-sidebar" aria-label="Thu gọn menu">☰</button>
+        <div class="search-box">
+          <input type="search" id="global-search" placeholder="Tìm kiếm bài tập, tài liệu, môn học..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="semester-selector" aria-label="Chọn học kỳ">
+          <option value="2026-1" selected>Học kỳ 1 - Năm học 2026-2027</option>
+          <option value="2025-2">Học kỳ 2 - Năm học 2025-2026</option>
+          <option value="2025-1">Học kỳ 1 - Năm học 2025-2026</option>
+        </select>
+
+        <div class="datetime-widget" aria-label="Ngày giờ hiện tại">
+          <div class="date-display" title="Ngày tháng năm hiện tại">
+            <span class="widget-icon" aria-hidden="true">📅</span>
+            <time id="header-date" datetime="2026-11-26">26/11/2026</time>
+          </div>
+          <span class="datetime-divider" aria-hidden="true">|</span>
+          <div class="time-display" title="Giờ phút giây hiện tại">
+            <span class="widget-icon" aria-hidden="true">🕒</span>
+            <time id="header-time" datetime="14:45:00">14:45:00</time>
+          </div>
+        </div>
+
+        <button type="button" id="btn-quick-notify" class="icon-btn" aria-label="Thông báo">
+          🔔 <span class="badge-count" id="unread-notify-count">3</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="section-data-management" class="dashboard-section active">
+        <div class="section-header">
+          <h1>Quản lý dữ liệu bài tập & tài liệu</h1>
+          <div class="filter-group">
+            <a href="activity-logs.html" class="btn-secondary">Nhật ký thao tác</a>
+            <button type="button" id="btn-sync-data" class="btn-primary">Đồng bộ & Kiểm tra tệp</button>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="data-quick-stats">
+          <article class="stat-card">
+            <h3>Dữ liệu bài tập</h3>
+            <p class="stat-value" id="stat-assignment-items">194</p>
+            <span class="stat-note">148 bài đã có bài nộp sinh viên</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Tài liệu học tập</h3>
+            <p class="stat-value" id="stat-material-items">118</p>
+            <span class="stat-note">82 slide/giáo trình • 36 tệp thực hành</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Dung lượng lưu trữ</h3>
+            <p class="stat-value" id="stat-storage-used">18.4 GB</p>
+            <span class="stat-note">Trên tổng hạn mức 100 GB</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Tệp cần rà soát</h3>
+            <p class="stat-value" id="stat-flagged-files">2</p>
+            <span class="stat-note">Tệp vượt dung lượng hoặc hết hạn</span>
+          </article>
+        </div>
+
+        <article class="card" id="data-records-card">
+          <div class="card-header">
+            <h2>Theo dõi dữ liệu bài tập & tài liệu</h2>
+            <div class="filter-group">
+              <select id="filter-data-type" aria-label="Lọc loại dữ liệu">
+                <option value="all" selected>Tất cả dữ liệu</option>
+                <option value="assignment">Bài tập</option>
+                <option value="material">Tài liệu</option>
+              </select>
+              <select id="filter-data-course" aria-label="Lọc theo môn học">
+                <option value="all" selected>Tất cả môn học</option>
+                <option value="IT301">IT301 - Phát triển Ứng dụng Web</option>
+                <option value="IT305">IT305 - Mạng Máy Tính</option>
+                <option value="IT204">IT204 - Cơ sở Dữ liệu</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body">
+            <table class="data-table" id="data-records-table">
+              <thead>
+                <tr>
+                  <th>Tên dữ liệu / Tệp</th>
+                  <th>Loại</th>
+                  <th>Môn học</th>
+                  <th>Người đăng</th>
+                  <th>Dung lượng</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Lab 04: Xây dựng trang Dashboard HTML</td>
+                  <td><span class="badge-tag tag-assignment">Bài tập</span></td>
+                  <td>IT301</td>
+                  <td>ThS. Trần Minh Tuấn</td>
+                  <td>12.6 MB</td>
+                  <td><span class="status status-open">Đang mở nộp</span></td>
+                  <td>
+                    <button type="button" class="btn-sm btn-download-record">Tải xuống</button>
+                    <button type="button" class="btn-sm btn-archive-record">Lưu trữ</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Slide_Chuong04_JavaScript_Async.pdf</td>
+                  <td><span class="badge-tag tag-important">Tài liệu</span></td>
+                  <td>IT301</td>
+                  <td>ThS. Trần Minh Tuấn</td>
+                  <td>2.4 MB</td>
+                  <td><span class="status status-present">Khả dụng</span></td>
+                  <td>
+                    <button type="button" class="btn-sm btn-download-record">Tải xuống</button>
+                    <button type="button" class="btn-sm btn-archive-record">Lưu trữ</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>BaiTapThucHanh_VLAN_RouterOnAStick.pkt</td>
+                  <td><span class="badge-tag tag-important">Tài liệu</span></td>
+                  <td>IT305</td>
+                  <td>TS. Lê Hoàng Nam</td>
+                  <td>850 KB</td>
+                  <td><span class="status status-present">Khả dụng</span></td>
+                  <td>
+                    <button type="button" class="btn-sm btn-download-record">Tải xuống</button>
+                    <button type="button" class="btn-sm btn-archive-record">Lưu trữ</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card" id="upload-data-record-card">
+          <div class="card-header">
+            <h2>Thêm / Đăng tải dữ liệu bài tập hoặc tài liệu</h2>
+          </div>
+          <div class="card-body">
+            <form id="form-admin-data-record" class="form-grid">
+              <div class="form-group">
+                <label for="data-record-title">Tiêu đề bài tập / tài liệu *</label>
+                <input type="text" id="data-record-title" required placeholder="VD: Đề cương ôn tập Cuối kỳ Mạng Máy Tính" />
+              </div>
+
+              <div class="form-group">
+                <label for="data-record-type">Phân loại *</label>
+                <select id="data-record-type" required>
+                  <option value="material" selected>Tài liệu học tập</option>
+                  <option value="assignment">Bài tập môn học</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="data-record-course">Môn học *</label>
+                <select id="data-record-course" required>
+                  <option value="IT301">IT301 - Phát triển Ứng dụng Web</option>
+                  <option value="IT305">IT305 - Mạng Máy Tính</option>
+                  <option value="IT204">IT204 - Cơ sở Dữ liệu</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="data-record-file">Tệp đính kèm</label>
+                <input type="file" id="data-record-file" />
+              </div>
+
+              <div class="form-group full-width">
+                <label for="data-record-note">Ghi chú quản trị</label>
+                <textarea id="data-record-note" rows="2" placeholder="Mô tả hoặc lưu ý

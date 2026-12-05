@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý phân quyền | Cổng Quản trị</title>
+  <link rel="stylesheet" href="../../css/admin.css" />
+</head>
+<body>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-mini-profile sidebar-account">
+        <img src="../../assets/avatar-default.png" alt="Ảnh đại diện quản trị viên" class="avatar-sm" />
+        <div class="user-meta">
+          <span class="user-name" id="header-admin-name">Đặng Hoàn Khôi</span>
+          <small class="user-id" id="header-admin-id">ID: ADMIN-23004067</small>
+        </div>
+      </div>
+      <p class="role-badge">Quản Trị Hệ Thống</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu quản trị viên">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Tổng quan</span></a></li>
+        <li class="nav-item"><a href="users.html" class="nav-link"><span class="nav-icon">👥</span><span class="nav-text">Quản lý người dùng</span></a></li>
+        <li class="nav-item active"><a href="roles.html" class="nav-link" aria-current="page"><span class="nav-icon">🛡️</span><span class="nav-text">Quản lý phân quyền</span></a></li>
+        <li class="nav-item"><a href="subjects.html" class="nav-link"><span class="nav-icon">📚</span><span class="nav-text">Quản lý môn học</span></a></li>
+        <li class="nav-item"><a href="data-management.html" class="nav-link"><span class="nav-icon">🗄️</span><span class="nav-text">Quản lý dữ liệu</span></a></li>
+        <li class="nav-item"><a href="activity-logs.html" class="nav-link"><span class="nav-icon">📜</span><span class="nav-text">Nhật ký hoạt động</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="btn-logout" class="btn-logout">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <script type="module" src="/src/js/logout.js"></script>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btn-toggle-sidebar" aria-label="Thu gọn menu">☰</button>
+        <div class="search-box">
+          <input type="search" id="global-search" placeholder="Tìm kiếm vai trò, quyền hạn..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="semester-selector" aria-label="Chọn học kỳ">
+          <option value="2026-1" selected>Học kỳ 1 - Năm học 2026-2027</option>
+          <option value="2025-2">Học kỳ 2 - Năm học 2025-2026</option>
+          <option value="2025-1">Học kỳ 1 - Năm học 2025-2026</option>
+        </select>
+
+        <div class="datetime-widget" aria-label="Ngày giờ hiện tại">
+          <div class="date-display" title="Ngày tháng năm hiện tại">
+            <span class="widget-icon" aria-hidden="true">📅</span>
+            <time id="header-date" datetime="2026-11-26">26/11/2026</time>
+          </div>
+          <span class="datetime-divider" aria-hidden="true">|</span>
+          <div class="time-display" title="Giờ phút giây hiện tại">
+            <span class="widget-icon" aria-hidden="true">🕒</span>
+            <time id="header-time" datetime="14:43:00">14:43:00</time>
+          </div>
+        </div>
+
+        <button type="button" id="btn-quick-notify" class="icon-btn" aria-label="Thông báo">
+          🔔 <span class="badge-count" id="unread-notify-count">3</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="section-roles" class="dashboard-section active">
+        <div class="section-header">
+          <h1>Quản lý phân quyền</h1>
+          <div class="filter-group">
+            <a href="users.html" class="btn-secondary">Danh sách người dùng</a>
+            <button type="button" id="btn-save-permissions" class="btn-primary">Lưu phân quyền</button>
+          </div>
+        </div>
+
+        <div class="two-cols-grid">
+          <article class="card" id="role-list-card">
+            <div class="card-header">
+              <h2>Danh sách vai trò</h2>
+            </div>
+            <div class="card-body">
+              <table class="data-table" id="roles-summary-table">
+                <thead>
+                  <tr>
+                    <th>Vai trò</th>
+                    <th>Mô tả phạm vi</th>
+                    <th>Số TK</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Admin</strong></td>
+                    <td>Quản trị toàn hệ thống, tài khoản, phân quyền, dữ liệu & nhật ký</td>
+                    <td>6</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Giảng viên</strong></td>
+                    <td>Quản lý lớp học phần, giao/chấm bài tập, kiểm tra, điểm danh & tài liệu</td>
+                    <td>42</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Sinh viên</strong></td>
+                    <td>Xem môn học, điểm danh, nộp bài tập, làm kiểm tra, tải tài liệu & xem điểm</td>
+                    <td>1.380</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card" id="create-role-card">
+            <div class="card-header">
+              <h2>Thêm vai trò mới</h2>
+            </div>
+            <div class="card-body">
+              <form id="form-add-role">
+                <div class="form-group">
+                  <label for="new-role-name">Tên vai trò *</label>
+                  <input type="text" id="new-role-name" required placeholder="VD: Trợ giảng / Cố vấn học tập" />
+                </div>
+                <div class="form-group">
+                  <label for="new-role-desc">Mô tả quyền hạn</label>
+                  <textarea id="new-role-desc" rows="2" placeholder="Mô tả phạm vi truy cập của vai trò..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary">+ Tạo vai trò</button>
+              </form>
+            </div>
+          </article>
+        </div>
+
+        <article class="card" id="permissions-matrix-card">
+          <div class="card-header">
+            <h2>Ma trận phân quyền chức năng</h2>
+          </div>
+          <div class="card-body">
+            <form id="form-permissions-matrix">
+              <table class="data-table" id="permissions-table">
+                <thead>
+                  <tr>
+                    <th>Chức năng hệ thống</th>
+                    <th>Admin</th>
+                    <th>Giảng viên</th>
+                    <th>Sinh viên</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Quản lý người dùng & Phân quyền</strong></td>
+                    <td><input type="checkbox" checked disabled /></td>
+                    <td><input type="checkbox" name="lec_users" /></td>
+                    <td><input type="checkbox" name="stu_users" /></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Quản lý môn học & Đề cương</strong></td>
+                    <td><input type="checkbox" checked /></td>
+                    <td><input type="checkbox" name="lec_subjects" checked /></td>
+                    <td><input type="checkbox" name="stu_subjects" /></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Quản lý dữ liệu bài tập & tài liệu</strong></td>
+                    <td><input type="checkbox" checked /></td>
+                    <td><input type="checkbox" name="lec_data" checked /></td>
+                    <td><input type="checkbox" name="stu_data" /></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Nộp bài tập, điểm danh & thi trực tuyến</strong></td>
+                    <td><input type="checkbox" checked /></td>
+                    <td><input type="checkbox" name="lec_learning" checked /></td>
+                    <td><input type="checkbox" name="stu_learning" checked /></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Xem nhật ký hoạt động hệ thống</strong></td>
+                    <td><input type="checkbox" checked /></td>
+                    <td><input type="checkbox" name="lec_logs" /></td>
+                    <td><input type="checkbox" name="stu_logs" /></td>
+                  </tr>
+                </tbody>
+              </table>
+            </form>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../js/admin/roles.js" type="module"></script>
+</body>
+</html>

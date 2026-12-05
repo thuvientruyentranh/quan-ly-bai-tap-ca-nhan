@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý môn học | Cổng Quản trị</title>
+  <link rel="stylesheet" href="../../css/admin.css" />
+</head>
+<body>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-mini-profile sidebar-account">
+        <img src="../../assets/avatar-default.png" alt="Ảnh đại diện quản trị viên" class="avatar-sm" />
+        <div class="user-meta">
+          <span class="user-name" id="header-admin-name">Đặng Hoàn Khôi</span>
+          <small class="user-id" id="header-admin-id">ID: ADMIN-23004067</small>
+        </div>
+      </div>
+      <p class="role-badge">Quản Trị Hệ Thống</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu quản trị viên">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Tổng quan</span></a></li>
+        <li class="nav-item"><a href="users.html" class="nav-link"><span class="nav-icon">👥</span><span class="nav-text">Quản lý người dùng</span></a></li>
+        <li class="nav-item"><a href="roles.html" class="nav-link"><span class="nav-icon">🛡️</span><span class="nav-text">Quản lý phân quyền</span></a></li>
+        <li class="nav-item active"><a href="subjects.html" class="nav-link" aria-current="page"><span class="nav-icon">📚</span><span class="nav-text">Quản lý môn học</span></a></li>
+        <li class="nav-item"><a href="data-management.html" class="nav-link"><span class="nav-icon">🗄️</span><span class="nav-text">Quản lý dữ liệu</span></a></li>
+        <li class="nav-item"><a href="activity-logs.html" class="nav-link"><span class="nav-icon">📜</span><span class="nav-text">Nhật ký hoạt động</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="btn-logout" class="btn-logout">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <script type="module" src="/src/js/logout.js"></script>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btn-toggle-sidebar" aria-label="Thu gọn menu">☰</button>
+        <div class="search-box">
+          <input type="search" id="global-search" placeholder="Tìm mã môn, tên môn học, giảng viên..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="semester-selector" aria-label="Chọn học kỳ">
+          <option value="2026-1" selected>Học kỳ 1 - Năm học 2026-2027</option>
+          <option value="2025-2">Học kỳ 2 - Năm học 2025-2026</option>
+          <option value="2025-1">Học kỳ 1 - Năm học 2025-2026</option>
+        </select>
+
+        <div class="datetime-widget" aria-label="Ngày giờ hiện tại">
+          <div class="date-display" title="Ngày tháng năm hiện tại">
+            <span class="widget-icon" aria-hidden="true">📅</span>
+            <time id="header-date" datetime="2026-11-26">26/11/2026</time>
+          </div>
+          <span class="datetime-divider" aria-hidden="true">|</span>
+          <div class="time-display" title="Giờ phút giây hiện tại">
+            <span class="widget-icon" aria-hidden="true">🕒</span>
+            <time id="header-time" datetime="14:43:00">14:43:00</time>
+          </div>
+        </div>
+
+        <button type="button" id="btn-quick-notify" class="icon-btn" aria-label="Thông báo">
+          🔔 <span class="badge-count" id="unread-notify-count">3</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="section-subjects" class="dashboard-section active">
+        <div class="section-header">
+          <h1>Quản lý môn học</h1>
+          <div class="filter-group">
+            <a href="data-management.html" class="btn-secondary">Quản lý dữ liệu</a>
+            <button type="button" id="btn-focus-subject-form" class="btn-primary">+ Thêm môn học</button>
+          </div>
+        </div>
+
+        <article class="card" id="subject-list-card">
+          <div class="card-header">
+            <h2>Danh sách môn học</h2>
+            <div class="filter-group">
+              <select id="filter-subject-status" aria-label="Lọc trạng thái môn học">
+                <option value="all" selected>Tất cả trạng thái</option>
+                <option value="open">Đang mở</option>
+                <option value="closed">Đã đóng</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body">
+            <table class="data-table" id="subjects-table">
+              <thead>
+                <tr>
+                  <th>Mã môn</th>
+                  <th>Tên môn học</th>
+                  <th>Số TC</th>
+                  <th>Giảng viên phụ trách</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-subject-code="IT301">
+                  <td>IT301</td>
+                  <td>Phát triển Ứng dụng Web</td>
+                  <td>3</td>
+                  <td>ThS. Trần Minh Tuấn</td>
+                  <td><span class="status status-open">Đang mở</span></td>
+                  <td>
+                    <button type="button" class="btn-sm btn-edit-subject">Sửa</button>
+                    <button type="button" class="btn-sm btn-delete-subject">Xóa</button>
+                  </td>
+                </tr>
+                <tr data-subject-code="IT305">
+                  <td>IT305</td>
+                  <td>Mạng Máy Tính</td>
+                  <td>3</td>
+                  <td>TS. Lê Hoàng Nam</td>
+                  <td><span class="status status-open">Đang mở</span></td>
+                  <td>
+                    <button type="button" class="btn-sm btn-edit-subject">Sửa</button>
+                    <button type="button" class="btn-sm btn-delete-subject">Xóa</button>
+                  </td>
+                </tr>
+                <tr data-subject-code="IT204">
+                  <td>IT204</td>
+                  <td>Cơ sở Dữ liệu</td>
+                  <td>3</td>
+                  <td>TS. Lê Hoàng Nam</td>
+                  <td><span class="status status-upcoming">Đã đóng</span></td>
+                  <td>
+                    <button type="button" class="btn-sm btn-edit-subject">Sửa</button>
+                    <button type="button" class="btn-sm btn-delete-subject">Xóa</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card" id="subject-form-card">
+          <div class="card-header">
+            <h2 id="subject-form-heading">Thêm / Sửa môn học</h2>
+          </div>
+          <div class="card-body">
+            <form id="form-subject-item" class="form-grid">
+              <div class="form-group">
+                <label for="subject-code">Mã môn học *</label>
+                <input type="text" id="subject-code" required placeholder="VD: IT308" />
+              </div>
+
+              <div class="form-group">
+                <label for="subject-name">Tên môn học *</label>
+                <input type="text" id="subject-name" required placeholder="VD: Lập trình Mạng" />
+              </div>
+
+              <div class="form-group">
+                <label for="subject-credits">Số tín chỉ *</label>
+                <input type="text" id="subject-credits" required placeholder="VD: 3" />
+              </div>
+
+              <div class="form-group">
+                <label for="subject-lecturer">Giảng viên phụ trách</label>
+                <input type="text" id="subject-lecturer" placeholder="VD: ThS. Trần Minh Tuấn" />
+              </div>
+
+              <div class="form-group">
+                <label for="subject-status">Trạng thái</label>
+                <select id="subject-status">
+                  <option value="open" selected>Đang mở</option>
+                  <option value="closed">Đã đóng</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="subject-desc">Mô tả môn học</label>
+                <input type="text" id="subject-desc" placeholder="Ghi chú hoặc mục tiêu môn học..." />
+              </div>
+
+              <div class="form-actions full-width">
+                <button type="submit" class="btn-primary" id="btn-save-subject">Lưu môn học</button>
+                <button type="reset" class="btn-secondary" id="btn-reset-subject-form">Làm mới</button>
+              </div>
+            </form>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../js/admin/subjects.js" type="module"></script>
+</body>
+</html>

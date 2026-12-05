@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng thi trực tuyến | Cổng Sinh viên</title>
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="../../css/sinh-vien.css" />
+</head>
+<body>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-mini-profile sidebar-account">
+        <img src="../../assets/images/đaiien.jpg" alt="Ảnh đại diện sinh viên" class="avatar-sm" />
+        <div class="user-meta">
+          <span class="user-name" id="header-student-name">Đang tải...</span>
+          <small class="user-id" id="header-student-id">MSSV: ---</small>
+        </div>
+      </div>
+      <p class="role-badge">Cổng Sinh Viên</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu sinh viên">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Tổng quan</span></a></li>
+        <li class="nav-item"><a href="subjects.html" class="nav-link"><span class="nav-icon">📚</span><span class="nav-text">Môn học</span></a></li>
+        <li class="nav-item"><a href="attendance.html" class="nav-link"><span class="nav-icon">📋</span><span class="nav-text">Điểm danh</span></a></li>
+        <li class="nav-item"><a href="assignments.html" class="nav-link"><span class="nav-icon">📝</span><span class="nav-text">Bài tập</span></a></li>
+        <li class="nav-item active"><a href="exams.html" class="nav-link" aria-current="page"><span class="nav-icon">⏱️</span><span class="nav-text">Kiểm tra trực tuyến</span></a></li>
+        <li class="nav-item"><a href="materials.html" class="nav-link"><span class="nav-icon">📁</span><span class="nav-text">Tài liệu học tập</span></a></li>
+        <li class="nav-item"><a href="academic-results.html" class="nav-link"><span class="nav-icon">🎓</span><span class="nav-text">Kết quả học tập</span></a></li>
+        <li class="nav-item"><a href="profile.html" class="nav-link"><span class="nav-icon">👤</span><span class="nav-text">Hồ sơ cá nhân</span></a></li>
+        <li class="nav-item"><a href="settings.html" class="nav-link"><span class="nav-icon">⚙️</span><span class="nav-text">Cài đặt hệ thống</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="btn-logout" class="btn-logout">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btn-toggle-sidebar" aria-label="Thu gọn menu">☰</button>
+        <div class="search-box">
+          <input type="search" id="global-search" placeholder="Tìm kiếm câu hỏi trong đề thi..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="semester-selector" aria-label="Chọn học kỳ">
+          <option value="2026-1" selected>Học kỳ 1 - Năm học 2026-2027</option>
+          <option value="2025-2">Học kỳ 2 - Năm học 2025-2026</option>
+          <option value="2025-1">Học kỳ 1 - Năm học 2025-2026</option>
+        </select>
+
+        <div class="datetime-widget" aria-label="Ngày giờ hiện tại">
+          <div class="date-display" title="Ngày tháng năm hiện tại">
+            <span class="widget-icon" aria-hidden="true">📅</span>
+            <time id="header-date" datetime="2026-11-26">26/11/2026</time>
+          </div>
+          <span class="datetime-divider" aria-hidden="true">|</span>
+          <div class="time-display" title="Giờ phút giây hiện tại">
+            <span class="widget-icon" aria-hidden="true">🕒</span>
+            <time id="header-time" datetime="14:29:00">14:29:00</time>
+          </div>
+        </div>
+
+        <button type="button" id="btn-quick-notify" class="icon-btn" aria-label="Thông báo">
+          🔔 <span class="badge-count" id="unread-notify-count">3</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="section-exam-room" class="dashboard-section active">
+        <div class="section-header">
+          <h1>Phòng thi trực tuyến</h1>
+          <a href="exams.html" class="btn-secondary">← Danh sách kỳ thi</a>
+        </div>
+
+        <article class="card" id="online-exam-room">
+          <div class="card-header exam-room-header">
+            <div>
+              <h2>Bài thi: <span id="active-exam-title">Kiểm tra Giữa kỳ - Mạng Máy Tính</span></h2>
+              <small>Lưu ý: Không rời khỏi tab trình duyệt trong quá trình làm bài.</small>
+            </div>
+            <div class="exam-timer-box">
+              <span>Thời gian còn lại:</span>
+              <strong id="exam-countdown">44:59</strong>
+            </div>
+          </div>
+
+          <div class="card-body exam-layout">
+            <form id="form-exam-questions" class="exam-questions-area">
+              <fieldset class="question-block">
+                <legend><strong>Câu 1:</strong> Giao thức nào hoạt động ở tầng Vận chuyển (Transport Layer) đảm bảo truyền dữ liệu tin cậy, có kiểm soát luồng?</legend>
+                <label class="option-label">
+                  <input type="radio" name="q1" value="A" /> A. UDP (User Datagram Protocol)
+                </label>
+                <label class="option-label">
+                  <input type="radio" name="q1" value="B" /> B. TCP (Transmission Control Protocol)
+                </label>
+                <label class="option-label">
+                  <input type="radio" name="q1" value="C" /> C. IP (Internet Protocol)
+                </label>
+                <label class="option-label">
+                  <input type="radio" name="q1" value="D" /> D. ICMP
+                </label>
+              </fieldset>
+
+              <fieldset class="question-block">
+                <legend><strong>Câu 2:</strong> Địa chỉ IPv4 thuộc lớp C có dải octet đầu tiên nằm trong khoảng nào?</legend>
+                <label class="option-label">
+                  <input type="radio" name="q2" value="A" /> A. 1 - 126
+                </label>
+                <label class="option-label">
+                  <input type="radio" name="q2" value="B" /> B. 128 - 191
+                </label>
+                <label class="option-label">
+                  <input type="radio" name="q2" value="C" /> C. 192 - 223
+                </label>
+                <label class="option-label">
+                  <input type="radio" name="q2" value="D" /> D. 224 - 239
+                </label>
+              </fieldset>
+
+              <div class="exam-nav-buttons">
+                <button type="button" class="btn-secondary" id="btn-prev-question">← Câu trước</button>
+                <button type="button" class="btn-secondary" id="btn-next-question">Câu tiếp theo →</button>
+                <button type="submit" class="btn-primary" id="btn-submit-exam">Nộp bài thi</button>
+              </div>
+            </form>
+
+            <aside class="question-palette">
+              <h4>Danh sách câu hỏi</h4>
+              <div class="palette-grid" id="question-palette-grid">
+                <button type="button" class="q-num answered">1</button>
+                <button type="button" class="q-num current">2</button>
+                <button type="button" class="q-num">3</button>
+                <button type="button" class="q-num">4</button>
+                <button type="button" class="q-num">5</button>
+              </div>
+            </aside>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/src/js/clock.js"></script>
+  <script type="module" src="/src/js/logout.js"></script>
+  <script type="module" src="/src/js/student-page.js"></script>
+  <script src="js/exam-room.js" type="module"></script>
+</body>
+</html>

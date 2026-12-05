@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tổng quan Giảng viên | Hệ thống Quản lý Học tập</title>
+  <link rel="stylesheet" href="../../css/giang-vien.css" />
+</head>
+<body>
+
+  <!-- ================= THANH ĐIỀU HƯỚNG BÊN TRÁI (SIDEBAR) ================= -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-mini-profile sidebar-account">
+        <img src="assets/avatar-lecturer.png" alt="Ảnh đại diện giảng viên" class="avatar-sm" />
+        <div class="user-meta">
+          <span class="user-name" id="header-lecturer-name">ThS. Trần Minh Tuấn</span>
+          <small class="user-id" id="header-lecturer-id">Mã GV: GV0142</small>
+        </div>
+      </div>
+      <p class="role-badge">Cổng Giảng Viên</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu giảng viên">
+      <ul class="nav-list">
+        <li class="nav-item active">
+          <a href="dashboard.html" class="nav-link" aria-current="page">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text">Tổng quan</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="subjects.html" class="nav-link">
+            <span class="nav-icon">📚</span>
+            <span class="nav-text">Môn học</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="students.html" class="nav-link">
+            <span class="nav-icon">👨‍🎓</span>
+            <span class="nav-text">Sinh viên</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="assignments.html" class="nav-link">
+            <span class="nav-icon">📝</span>
+            <span class="nav-text">Bài tập</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="exams.html" class="nav-link">
+            <span class="nav-icon">⏱️</span>
+            <span class="nav-text">Bài thi</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="grading.html" class="nav-link">
+            <span class="nav-icon">✅</span>
+            <span class="nav-text">Chấm điểm</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="btn-logout" class="btn-logout">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <!-- ================= KHUNG NỘI DUNG CHÍNH ================= -->
+  <div class="main-wrapper">
+
+    <!-- HEADER TRÊN CÙNG -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btn-toggle-sidebar" aria-label="Thu gọn menu">☰</button>
+        <div class="search-box">
+          <input type="search" id="global-search" placeholder="Tìm kiếm môn học, sinh viên, bài nộp..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="semester-selector" aria-label="Chọn học kỳ">
+          <option value="2026-1" selected>Học kỳ 1 - Năm học 2026-2027</option>
+          <option value="2025-2">Học kỳ 2 - Năm học 2025-2026</option>
+          <option value="2025-1">Học kỳ 1 - Năm học 2025-2026</option>
+        </select>
+
+        <div class="datetime-widget" aria-label="Ngày giờ hiện tại">
+          <div class="date-display" title="Ngày tháng năm hiện tại">
+            <span class="widget-icon" aria-hidden="true">📅</span>
+            <time id="header-date" datetime="2026-11-26">26/11/2026</time>
+          </div>
+          <span class="datetime-divider" aria-hidden="true">|</span>
+          <div class="time-display" title="Giờ phút giây hiện tại">
+            <span class="widget-icon" aria-hidden="true">🕒</span>
+            <time id="header-time" datetime="14:02:00">14:02:00</time>
+          </div>
+        </div>
+
+        <button type="button" id="btn-quick-notify" class="icon-btn" aria-label="Thông báo">
+          🔔 <span class="badge-count" id="unread-notify-count">4</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- NỘI DUNG TỔNG QUAN -->
+    <main class="main-content">
+      <section id="section-overview" class="dashboard-section active">
+        <div class="section-header">
+          <h1>Tổng quan giảng dạy</h1>
+          <p>Thống kê nhanh môn học được phân công, sinh viên lớp học phần, bài tập và bài cần chấm.</p>
+        </div>
+
+        <!-- 1. THỐNG KÊ MÔN HỌC, SINH VIÊN, BÀI TẬP, BÀI CẦN CHẤM -->
+        <div class="stats-grid" id="lecturer-quick-stats">
+          <article class="stat-card">
+            <h3>Môn học được phân công</h3>
+            <p class="stat-value" id="stat-assigned-subjects">4</p>
+            <span class="stat-note">6 lớp học phần trong học kỳ</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Sinh viên thuộc lớp học phần</h3>
+            <p class="stat-value" id="stat-total-students">248</p>
+            <span class="stat-note">Tỷ lệ chuyên cần trung bình: 94%</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Bài tập & Bài kiểm tra</h3>
+            <p class="stat-value" id="stat-total-assessments">14</p>
+            <span class="stat-note">10 bài tập • 4 bài kiểm tra</span>
+          </article>
+
+          <article class="stat-card">
+            <h3>Bài nộp cần chấm</h3>
+            <p class="stat-value" id="stat-pending-grading">19</p>
+            <span class="stat-note">Ưu tiên chấm sớm trước hạn</span>
+          </article>
+        </div>
+
+        <!-- LỐI TẮT ĐIỀU HÀNH NHANH -->
+        <div class="overview-two-cols">
+          <!-- Hàng chờ chấm điểm ưu tiên -->
+          <article class="card" id="pending-grading-preview">
+            <div class="card-header">
+              <h2>Bài nộp chờ chấm điểm</h2>
+              <a href="grading.html" class="btn-link">Đi tới trang Chấm điểm →</a>
+            </div>
+            <div class="card-body">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Sinh viên</th>
+                    <th>Môn / Bài tập</th>
+                    <th>Thời gian nộp</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Đặng Hoàn Khôi (23004067)</td>
+                    <td>IT301 • Lab 04: Dashboard HTML</td>
+                    <td>Hôm nay, 10:15</td>
+                    <td><a href="grading.html?submission=SUB101" class="btn-sm">Chấm điểm</a></td>
+                  </tr>
+                  <tr>
+                    <td>Nguyễn Thị Mai (23004112)</td>
+                    <td>IT301 • Lab 04: Dashboard HTML</td>
+                    <td>Hôm nay, 09:40</td>
+                    <td><a href="grading.html?submission=SUB102" class="btn-sm">Chấm điểm</a></td>
+                  </tr>
+                  <tr>
+                    <td>Lê Văn Hùng (23004089)</td>
+                    <td>IT305 • Báo cáo cấu hình VLAN</td>
+                    <td>Hôm qua, 22:10</td>
+                    <td><a href="grading.html?submission=SUB103" class="btn-sm">Chấm điểm</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Lịch giảng dạy & Hạn giao/chấm bài -->
+          <article class="card" id="lecturer-schedule-card">
+            <div class="card-header">
+              <h2>Lịch dạy & Mốc công việc</h2>
+              <a href="subjects.html" class="btn-link">Xem môn học →</a>
+            </div>
+            <div class="card-body">
+              <ul class="timeline-list">
+                <li class="timeline-item type-class">
+                  <time datetime="2026-11-26T13:30">13:30 - 16:30 | Hôm nay</time>
+                  <div class="timeline-content">
+                    <strong>Thực hành Phát triển Ứng dụng Web (IT301.01)</strong>
+                    <p>Phòng máy B204 • Sĩ số: 42 sinh viên</p>
+                  </div>
+                </li>
+                <li class="timeline-item type-deadline">
+                  <time datetime="2026-11-27T23:59">23:59 | Ngày mai</time>
+                  <div class="timeline-content">
+                    <strong>Đóng cổng nộp Lab 04 - Xây dựng REST API</strong>
+                    <p><a href="assignments.html">Quản lý bài tập</a> • Đã nộp: 36/42 sinh viên</p>
+                  </div>
+                </li>
+                <li class="timeline-item type-exam">
+                  <time datetime="2026-11-30T08:00">08:00 | 30/11/2026</time>
+                  <div class="timeline-content">
+                    <strong>Mở ca kiểm tra Giữa kỳ Mạng Máy Tính</strong>
+                    <p><a href="exams.html">Quản lý bài thi</a> • Thời lượng: 45 phút</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- TÓM TẮT LỚP HỌC PHẦN ĐƯỢC PHÂN CÔNG -->
+        <article class="card" id="assigned-classes-summary">
+          <div class="card-header">
+            <h2>Tóm tắt các lớp học phần đang phụ trách</h2>
+            <div class="filter-group">
+              <a href="students.html" class="btn-secondary">Danh sách sinh viên</a>
+              <a href="assignments.html" class="btn-primary">+ Tạo bài tập mới</a>
+            </div>
+          </div>
+          <div class="card-body">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mã HP</th>
+                  <th>Tên môn học</th>
+                  <th>Lớp HP</th>
+                  <th>Số sinh viên</th>
+                  <th>Bài tập / Bài thi</th>
+                  <th>Chờ chấm</th>
+                  <th>Hành động</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>IT301</td>
+                  <td>Phát triển Ứng dụng Web</td>
+                  <td>IT301.01</td>
+                  <td>42</td>
+                  <td>4 bài tập • 1 bài thi</td>
+                  <td><span class="status status-pending">8 bài</span></td>
+                  <td>
+                    <a href="subjects.html?course=IT301" class="btn-sm">Môn học</a>
+                    <a href="students.html?class=IT301.01" class="btn-sm">Sinh viên</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>IT305</td>
+                  <td>Mạng Máy Tính</td>
+                  <td>IT305.02</td>
+                  <td>45</td>
+                  <td>3 bài tập • 2 bài thi</td>
+                  <td><span class="status status-pending">11 bài</span></td>
+                  <td>
+                    <a href="subjects.html?course=IT305" class="btn-sm">Môn học</a>
+                    <a href="students.html?class=IT305.02" class="btn-sm">Sinh viên</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+<script type="module" src="/src/js/clock.js"></script>
+<script type="module" src="/src/js/logout.js"></script>
+<script type="module">
+    import { guardPage } from "/src/js/phan-quyen.js";
+
+    const current = await guardPage(["giang_vien"]);
+</script>
+</body>
+</html>

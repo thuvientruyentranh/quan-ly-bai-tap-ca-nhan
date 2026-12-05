@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh sách học phần | Cổng Sinh viên</title>
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="../../css/sinh-vien.css" />
+</head>
+<body>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-mini-profile sidebar-account">
+        <img src="../../assets/images/đaiien.jpg" alt="Ảnh đại diện sinh viên" class="avatar-sm" />
+        <div class="user-meta">
+          <span class="user-name" id="header-student-name">Đang tải...</span>
+          <small class="user-id" id="header-student-id">MSSV: ---</small>
+        </div>
+      </div>
+      <p class="role-badge">Cổng Sinh Viên</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu sinh viên">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Tổng quan</span></a></li>
+        <li class="nav-item active"><a href="subjects.html" class="nav-link" aria-current="page"><span class="nav-icon">📚</span><span class="nav-text">Môn học</span></a></li>
+        <li class="nav-item"><a href="attendance.html" class="nav-link"><span class="nav-icon">📋</span><span class="nav-text">Điểm danh</span></a></li>
+        <li class="nav-item"><a href="assignments.html" class="nav-link"><span class="nav-icon">📝</span><span class="nav-text">Bài tập</span></a></li>
+        <li class="nav-item"><a href="exams.html" class="nav-link"><span class="nav-icon">⏱️</span><span class="nav-text">Kiểm tra trực tuyến</span></a></li>
+        <li class="nav-item"><a href="materials.html" class="nav-link"><span class="nav-icon">📁</span><span class="nav-text">Tài liệu học tập</span></a></li>
+        <li class="nav-item"><a href="academic-results.html" class="nav-link"><span class="nav-icon">🎓</span><span class="nav-text">Kết quả học tập</span></a></li>
+        <li class="nav-item"><a href="profile.html" class="nav-link"><span class="nav-icon">👤</span><span class="nav-text">Hồ sơ cá nhân</span></a></li>
+        <li class="nav-item"><a href="settings.html" class="nav-link"><span class="nav-icon">⚙️</span><span class="nav-text">Cài đặt hệ thống</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="btn-logout" class="btn-logout">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btn-toggle-sidebar" aria-label="Thu gọn menu">☰</button>
+        <div class="search-box">
+          <input type="search" id="global-search" placeholder="Tìm kiếm mã môn, tên học phần, giảng viên..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="semester-selector" aria-label="Chọn học kỳ">
+          <option value="2026-1" selected>Học kỳ 1 - Năm học 2026-2027</option>
+          <option value="2025-2">Học kỳ 2 - Năm học 2025-2026</option>
+          <option value="2025-1">Học kỳ 1 - Năm học 2025-2026</option>
+        </select>
+
+        <div class="datetime-widget" aria-label="Ngày giờ hiện tại">
+          <div class="date-display" title="Ngày tháng năm hiện tại">
+            <span class="widget-icon" aria-hidden="true">📅</span>
+            <time id="header-date" datetime="2026-11-26">26/11/2026</time>
+          </div>
+          <span class="datetime-divider" aria-hidden="true">|</span>
+          <div class="time-display" title="Giờ phút giây hiện tại">
+            <span class="widget-icon" aria-hidden="true">🕒</span>
+            <time id="header-time" datetime="14:32:00">14:32:00</time>
+          </div>
+        </div>
+
+        <button type="button" id="btn-quick-notify" class="icon-btn" aria-label="Thông báo">
+          🔔 <span class="badge-count" id="unread-notify-count">3</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="section-subjects" class="dashboard-section active">
+        <div class="section-header">
+          <h1>Danh sách học phần</h1>
+          <div class="filter-group">
+            <a href="subject-detail.html" class="btn-secondary">Chi tiết môn học</a>
+            <a href="attendance.html" class="btn-primary">Điểm danh</a>
+          </div>
+        </div>
+
+        <div class="courses-grid" id="courses-list">
+          <article class="course-card" data-course-id="IT301">
+            <div class="course-banner">
+              <span class="course-code">IT301 • 3 Tín chỉ</span>
+            </div>
+            <div class="course-body">
+              <h3>Phát triển Ứng dụng Web</h3>
+              <p class="course-lecturer">GV: ThS. Trần Minh Tuấn</p>
+              <div class="progress-wrapper">
+                <label>Tiến độ học phần: <strong>75%</strong></label>
+                <progress value="75" max="100">75%</progress>
+              </div>
+              <div class="course-actions">
+                <a href="subject-detail.html?course=IT301" class="btn-primary">Chi tiết môn học</a>
+                <a href="attendance.html?course=IT301" class="btn-secondary">Điểm danh</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="course-card" data-course-id="IT305">
+            <div class="course-banner">
+              <span class="course-code">IT305 • 3 Tín chỉ</span>
+            </div>
+            <div class="course-body">
+              <h3>Mạng Máy Tính</h3>
+              <p class="course-lecturer">GV: TS. Lê Hoàng Nam</p>
+              <div class="progress-wrapper">
+                <label>Tiến độ học phần: <strong>60%</strong></label>
+                <progress value="60" max="100">60%</progress>
+              </div>
+              <div class="course-actions">
+                <a href="subject-detail.html?course=IT305" class="btn-primary">Chi tiết môn học</a>
+                <a href="attendance.html?course=IT305" class="btn-secondary">Điểm danh</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/src/js/clock.js"></script>
+  <script type="module" src="/src/js/logout.js"></script>
+  <script type="module" src="/src/js/student-page.js"></script>
+  <script src="js/subjects.js" type="module"></script>
+</body>
+</html>
